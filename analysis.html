@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>KKUMI PRIME</title>
+    <style>
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #101216;
+            color: #eee;
+            font: 16px system-ui, sans-serif;
+            min-height: 100vh;
+            display: grid;
+            place-items: center
+        }
+
+        main {
+            width: min(92%, 560px);
+            padding: 32px 24px;
+            background: #191c22;
+            border: 1px solid #34373d;
+            border-radius: 20px
+        }
+
+        h1 {
+            text-align: center;
+            color: #e8d5af;
+            letter-spacing: 3px
+        }
+
+        p,
+        footer {
+            text-align: center;
+            color: #a5a9b0;
+            font-size: 13px
+        }
+
+        nav {
+            display: grid;
+            gap: 14px;
+            margin: 32px 0
+        }
+
+        a {
+            display: block;
+            padding: 22px;
+            border: 1px solid #776b55;
+            border-radius: 12px;
+            color: #e8d5af;
+            text-decoration: none;
+            font-weight: bold
+        }
+
+        a:hover,
+        a:focus-visible {
+            background: #292b30
+        }
+
+        small {
+            display: block;
+            color: #b9bdc4;
+            margin-top: 8px;
+            font-weight: normal
+        }
+
+        .back {
+            border: 0;
+            padding: 10px;
+            text-align: center
+        }
+    [hidden]{display:none!important} form{display:grid;gap:12px;margin:28px 0} input,button{font:inherit;padding:14px;border-radius:10px;border:1px solid #776b55;background:#101216;color:#e8d5af} button{cursor:pointer} #error{color:#ff9999}</style>
+</head>
+
+<body>
+    <main>
+        <h1>KKUMI PRIME</h1>
+        <p>MARKET ANALYSIS</p>
+        <form id="gate"><label for="pin">비밀번호를 입력하세요</label><input id="pin" type="password" inputmode="numeric" maxlength="4" required autocomplete="off"><button type="submit">입장</button><p id="error" role="alert"></p></form><section id="tools" hidden>
+        <nav><a href="korea.html">국내주식 분석기<small>KOSPI · KOSDAQ</small></a><a href="nasdaq.html">나스닥
+                분석기<small>NASDAQ</small></a><a href="crypto.html">암호화폐 분석기<small>UPBIT · KRW</small></a></nav><button id="logout" type="button">로그아웃</button></section><a
+            class="back" href="index.html">← 메인 화면</a>
+        <footer>© 2026 BY 김규현</footer>
+    </main>
+<script>
+const gate=document.getElementById('gate'), tools=document.getElementById('tools'), pin=document.getElementById('pin'), error=document.getElementById('error');
+gate.addEventListener('submit',e=>{e.preventDefault();if(pin.value==='0043'){gate.hidden=true;tools.hidden=false;pin.value='';error.textContent='';}else{error.textContent='비밀번호가 일치하지 않습니다.';pin.value='';pin.focus();}});
+document.getElementById('logout').addEventListener('click',()=>{tools.hidden=true;gate.hidden=false;pin.focus();});
+</script></body>
+
+</html>
