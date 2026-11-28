@@ -20,7 +20,7 @@
         }
 
         main {
-            max-width: 620px;
+            max-width: 760px;
             margin: auto;
             padding: 24px 18px
         }
@@ -243,15 +243,15 @@
         .mapnote {
             line-height: 1.6
         }
-    </style>
+    #refresh{background:#7952b3;padding:7px 10px;font-size:13px}#mode{font-size:13px;color:#76558e} </style>
 </head>
 
 <body>
     <main>
-        <header>BITGET / USDT FUTURES</header>
+        <header id="exchangeLabel">BITGET / USDT FUTURES</header>
         <h1>청산맵</h1><small>이미 발생한 강제청산의 가격대별 분포 · 미래 예상 청산맵 아님</small>
         <section>
-            <div class="controls"><select id="symbol" aria-label="종목">
+            <p id="mode" class="mapnote">비트겟 과거 청산 조회 · 최대 3일 · 수신에 시간이 걸릴 수 있습니다.</p><div class="controls"><select id="symbol" aria-label="종목">
                     <option>BTCUSDT</option>
                     <option>ETHUSDT</option>
                     <option>SOLUSDT</option>
@@ -263,7 +263,7 @@
                     <option value="24" selected>최근 24시간</option>
                     <option value="72">최근 3일</option>
                 </select><button id="refresh">새로고침</button></div>
-            <div id="status" class="status" role="status">수신 대기</div><small>비트겟 선물 최근 체결가 (USDT)</small>
+            <div id="status" class="status" role="status">수신 대기</div><small id="priceLabel">비트겟 선물 최근 체결가 (USDT)</small>
             <div class="price" id="price">—</div><small id="quote">시세 수신 대기</small>
         </section>
         <section>
@@ -275,59 +275,59 @@
                 </div>
             </div>
             <div class="ratio"><i id="lr"></i><b id="sr"></b></div>
-            <div id="ratioText">—</div><small>USDT 명목금액 = 청산 가격 × 코인 수량 · 손실액 아님</small>
+            <div id="ratioText">—</div><small><span id="basis">USDT 명목금액 = 청산 가격 × 코인 수량 · 손실액 아님</span></small>
             <p id="notice"></p>
         </section>
         <section>
             <div class="maptools">
                 <h2>가격대별 청산맵</h2><select id="range" aria-label="현재가 기준 가격 범위">
-                    <option value="5">±5%</option>
-                    <option value="10" selected>±10%</option>
-                    <option value="20">±20%</option>
-                    <option value="30">±30%</option>
-                    <option value="50">±50%</option>
-                    <option value="80">±80%</option>
+                    <option value="1">±1%</option><option value="2">±2%</option>
+                    <option value="5" selected>±5%</option>
+                    <option value="10">±10%</option>
                 </select>
             </div>
             <div class="legend"><span class="long">■ 롱 청산</span><span class="short">■ 숏 청산</span><span>보라 → 파랑 → 초록 → 노랑
-                    → 빨강 순으로 청산 규모 증가</span></div><svg id="map" class="chart" viewBox="0 0 420 480" role="img"
+                    → 빨강 순으로 청산 규모 증가</span></div><svg id="map" class="chart" viewBox="0 0 420 620" role="img"
                 aria-label="시세 캔들과 가격대별 실제 청산 분포"></svg>
             <h2 style="margin-top:16px">주요 청산 가격 구간 TOP 3</h2>
             <div id="levels">수신 대기</div><small id="mapnote" class="mapnote">가격대별 청산금액을 오른쪽에 표시 · 과거 실제 청산이며 미래 예상 구간이
                 아님</small>
-        </section><small>출처: <a href="https://www.bitget.com/legacy-docs/uta/public/Get-Liquidations" target="_blank"
-                rel="noopener">Bitget 공개 API</a> · 데이터 지연 및 누락 가능 · 60초 갱신 목표 · 투자 참고용</small>
+        </section><small style="display:block;color:#76558e;margin-bottom:8px">과거 청산 기록을 조회합니다. 조회 한도에 따라 일부 기록만 표시될 수 있습니다.</small><small id="source"><a href="https://www.bitget.com/legacy-docs/uta/public/Get-Liquidations" target="_blank" rel="noopener">Bitget 공개 API</a> · 120초 갱신 · 데이터 지연 및 누락 가능 · 투자 참고용</small>
         <footer><a href="index.html">← 처음으로 돌아가기</a></footer>
     </main>
     <script>
         const $ = id => document.getElementById(id), money = n => new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(n), kst = t => new Date(t).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}), clock = t => new Date(t).toLocaleTimeString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit', minute: '2-digit'}), red = '#c65b5b', green = '#388b67'; let busy = false, last = 0;
-        async function api(path) {const r = await fetch('https://api.bitget.com' + path, {cache: 'no-store', signal: AbortSignal.timeout(12000)}); if (!r.ok) throw Error('HTTP ' + r.status); const j = await r.json(); if (j.code !== '00000') throw Error(j.msg || j.code); return j.data}
+        async function api(url, ctx) {for(let n=0;n<2;n++){if(ctx.signal.aborted)throw Error('취소');const c=new AbortController(), abort=()=>c.abort();ctx.signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,15000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok){const e=Error('HTTP '+r.status);e.retry=r.status>=500||r.status===429;throw e}const j=await r.json();if(j.code!=='00000')throw Error(j.msg||j.code);return j.data}catch(e){if(ctx.signal.aborted||n||!(e.retry||e.name==='AbortError'||e instanceof TypeError))throw e;await new Promise(r=>setTimeout(r,3000))}finally{clearTimeout(timer);ctx.signal.removeEventListener('abort',abort)}}}
         function status(s, c) {$('status').className = 'status ' + c; $('status').textContent = s; if (c === 'ok') {void $('status').offsetWidth; $('status').classList.add('flash')} }
         const txt = (x, y, s, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10" fill="#655847">${s}</text>`, rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" rx="2"/>`;
         let candles = [], current = 0, savedRows = [], savedStart = 0, savedEnd = 0;
         function draw() {
             const svg = $('map'), rows = savedRows, start = savedStart, end = savedEnd;
             if (!current || !end) {$('levels').textContent = '수신 대기'; svg.innerHTML = '<text x="210" y="245" fill="#d1dced" text-anchor="middle">시세 수신 대기</text>'; return }
-            const pct = (Number($('range').value) || 10) / 100, lo = current * (1 - pct), hi = current * (1 + pct), N = pct >= 0.5 ? 72 : 36, step = (hi - lo) / N, T = 48, H = 360, B = T + H, L = 12, R = 344, C = 235, Y = p => T + (hi - p) / (hi - lo) * H;
+            const pct = (Number($('range').value) || 5) / 100, lo = current * (1 - pct), hi = current * (1 + pct), N = pct >= 0.5 ? 72 : 36, step = (hi - lo) / N, T = 48, H = 500, B = T + H, L = 12, R = 344, C = 235, Y = p => T + (hi - p) / (hi - lo) * H;
             const bins = Array.from({length: N}, () => [0, 0]); let outside = 0;
             for (const r of rows) {if (r.price < lo || r.price > hi) {outside++; continue} bins[Math.min(N - 1, Math.floor((r.price - lo) / step))][r.side === 'buy' ? 0 : 1] += r.value}
             const peak = Math.max(1, ...bins.flat()), heat = v => {let t = Math.min(1, Math.sqrt(v / peak)); let stops = [[96, 53, 255], [0, 140, 255], [0, 229, 255], [57, 255, 20], [255, 237, 0], [255, 135, 0], [255, 23, 68]], k = Math.min(5, Math.floor(t * 6)), f = t * 6 - k; return 'rgb(' + stops[k].map((x, i) => Math.round(x + (stops[k + 1][i] - x) * f)).join(',') + ')'};
             const priceFmt = p => p.toLocaleString("en-US", {minimumFractionDigits: current >= 100 ? 2 : current >= 1 ? 4 : 6, maximumFractionDigits: current >= 100 ? 2 : current >= 1 ? 4 : 6});
             const label = (x, y, t, anchor = 'start', color = '#d1dced', size = 10) => `<text x="${x}" y="${y}" font-size="${size}" font-weight="${size >= 12 ? 800 : 500}" paint-order="stroke" stroke="${color === '#080d1c' ? 'none' : '#080d1c'}" stroke-width="2" fill="${color}" text-anchor="${anchor}">${t}</text>`;
-            let a = `<defs><clipPath id="plotclip"><rect x="${L}" y="${T}" width="${C - L}" height="${H}"/></clipPath><linearGradient id="heatkey"><stop offset="0.0000%" stop-color="#6035ff"/><stop offset="16.6667%" stop-color="#008cff"/><stop offset="33.3333%" stop-color="#00e5ff"/><stop offset="50.0000%" stop-color="#39ff14"/><stop offset="66.6667%" stop-color="#ffed00"/><stop offset="83.3333%" stop-color="#ff8700"/><stop offset="100.0000%" stop-color="#ff1744"/></linearGradient></defs><rect width="420" height="480" rx="12" fill="#080d1c"/><rect x="${L}" y="${T}" width="${R - L}" height="${H}" rx="4" fill="#10182b"/>`;
+            let a = `<defs><clipPath id="plotclip"><rect x="${L}" y="${T}" width="${C - L}" height="${H}"/></clipPath><linearGradient id="heatkey"><stop offset="0.0000%" stop-color="#6035ff"/><stop offset="16.6667%" stop-color="#008cff"/><stop offset="33.3333%" stop-color="#00e5ff"/><stop offset="50.0000%" stop-color="#39ff14"/><stop offset="66.6667%" stop-color="#ffed00"/><stop offset="83.3333%" stop-color="#ff8700"/><stop offset="100.0000%" stop-color="#ff1744"/></linearGradient></defs><rect width="420" height="620" rx="12" fill="#080d1c"/><rect x="${L}" y="${T}" width="${R - L}" height="${H}" rx="4" fill="#10182b"/>`;
             a += label(L, 24, 'PRICE ACTION', 'start', '#e1eaf4', 11) + label(C + 23, 24, 'LONG', 'middle', '#ff829f') + label(C + 73, 24, 'SHORT', 'middle', '#00ffb3') + label(411, 24, 'USDT', 'end');
             for (let i = 0; i < N; i++) {const y = Y(lo + (i + 1) * step), h = H / N - 1, [l, r] = bins[i], v = Math.max(l, r); if (v) a += `<rect x="${L}" y="${y}" width="${420 - L}" height="${h}" fill="${heat(v)}" opacity="${.18 + .55 * Math.sqrt(v / peak)}"><title>${priceFmt(lo + i * step)} ~ ${priceFmt(lo + (i + 1) * step)} USDT</title></rect>`; for (const [val, x] of [[l, C + 2], [r, C + 52]]) if (val) a += `<rect x="${x}" y="${y}" width="${Math.max(2, 46 * Math.sqrt(val / peak))}" height="${h}" rx="2" fill="${heat(val)}"><title>${money(lo + i * step)} ~ ${money(lo + (i + 1) * step)}: ${money(val)} USDT</title></rect>`}
-            for (let i = 0; i <= 8; i++) {const p = hi - (hi - lo) * i / 8, y = Y(p); a += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#8294ae" opacity=".17"/>`; if (Math.abs(y - Y(current)) > 13) a += label(414, y + 4, priceFmt(p), 'end', '#ffffff', 12)}
-            for (let i = 0; i <= 4; i++) {const x = L + (C - L) * i / 4; a += `<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" stroke="#8294ae" opacity=".13"/>`; if (i % 2 === 0) a += label(x, 429, clock(start + (end - start) * i / 4), i === 0 ? 'start' : i === 4 ? 'end' : 'middle')}
+            for (let i = 0; i <= 8; i++) {const p = hi - (hi - lo) * i / 8, y = Y(p); a += `<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#8294ae" opacity=".17"/>`; if (Math.abs(y - Y(current)) > 13) a += label(414, y + 4, priceFmt(p), 'end', '#ffffff', 9)}
+            for (let i = 0; i <= 4; i++) {const x = L + (C - L) * i / 4; a += `<line x1="${x}" x2="${x}" y1="${T}" y2="${B}" stroke="#8294ae" opacity=".13"/>`; if (i % 2 === 0) a += label(x, 569, clock(start + (end - start) * i / 4), i === 0 ? 'start' : i === 4 ? 'end' : 'middle')}
             a += `<line x1="${C}" x2="${C}" y1="${T}" y2="${B}" stroke="#52647d"/><line x1="${C + 50}" x2="${C + 50}" y1="${T}" y2="${B}" stroke="#52647d" opacity=".5"/><g clip-path="url(#plotclip)">`;
             const X = t => L + (t - start) / (end - start) * (C - L - 4), w = Math.max(1, Math.min(6, (C - L) / Math.max(1, candles.length) * .65)); for (const c of candles) {const x = X(c[0]), o = Y(c[1]), h = Y(c[2]), l = Y(c[3]), cl = Y(c[4]), color = c[4] >= c[1] ? '#00ffb3' : '#ff5cba'; a += `<line x1="${x}" x2="${x}" y1="${h}" y2="${l}" stroke="${color}"/><rect x="${x - w / 2}" y="${Math.min(o, cl)}" width="${w}" height="${Math.max(1.5, Math.abs(o - cl))}" rx=".5" fill="${color}"/>`} a += '</g>';
-            const cy = Y(current); a += `<line x1="${L}" x2="${R}" y1="${cy}" y2="${cy}" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${R + 2}" y="${cy - 12}" width="74" height="24" rx="4" fill="#ffffff"/>` + label(382, cy + 4, priceFmt(current), 'middle', '#080d1c', 12);
-            a += label(L, 458, '청산 규모 낮음') + `<rect x="89" y="449" width="115" height="9" rx="4" fill="url(#heatkey)"/>` + label(211, 458, '높음') + label(411, 458, 'KST', 'end'); if (!candles.length) a += label(125, 65, '캔들 수신 실패', 'middle', '#ff829f'); svg.innerHTML = a; const top = bins.map((b, i) => ({i, v: b[0] + b[1]})).filter(b => b.v > 0).sort((a, b) => b.v - a.v).slice(0, 3); $('levels').innerHTML = top.map((b, i) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ded6c8;flex-wrap:wrap"><span style="background:${heat(Math.max(...bins[b.i]))};width:12px;height:12px;border-radius:3px"></span><strong>${priceFmt(lo + b.i * step)} ~ ${priceFmt(lo + (b.i + 1) * step)}</strong><span style="margin-left:auto;font-weight:700">${money(b.v)} USDT</span></div>`).join('') || '표시 범위 내 청산 기록 없음'; $('mapnote').textContent = `현재가 ±${Math.round(pct * 100)}% · ${N}개 가격 구간 · 범위 밖 ${outside}건 제외(상단 합계 포함) · 배경 띠와 오른쪽 막대는 조회기간 누적 실제 청산이며 시간별 청산 위치가 아님`;
+            const cy = Y(current); a += `<line x1="${L}" x2="${R}" y1="${cy}" y2="${cy}" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="${R + 2}" y="${cy - 12}" width="74" height="24" rx="4" fill="#ffffff"/>` + label(382, cy + 4, priceFmt(current), 'middle', '#080d1c', 10);
+            a += label(L, 598, '청산 규모 낮음') + `<rect x="89" y="589" width="115" height="9" rx="4" fill="url(#heatkey)"/>` + label(211, 598, '높음') + label(411, 598, 'KST', 'end'); if (!candles.length) a += label(125, 65, '캔들 수신 실패', 'middle', '#ff829f'); svg.innerHTML = a; const top = bins.map((b, i) => ({i, v: b[0] + b[1]})).filter(b => b.v > 0).sort((a, b) => b.v - a.v).slice(0, 3); $('levels').innerHTML = top.map((b, i) => `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #ded6c8;flex-wrap:wrap"><span style="background:${heat(Math.max(...bins[b.i]))};width:12px;height:12px;border-radius:3px"></span><strong>${priceFmt(lo + b.i * step)} ~ ${priceFmt(lo + (b.i + 1) * step)}</strong><span style="margin-left:auto;font-weight:700">${money(b.v)} USDT</span></div>`).join('') || '표시 범위 내 청산 기록 없음'; $('mapnote').textContent = `현재가 ±${Math.round(pct * 100)}% · ${N}개 가격 구간 · 범위 밖 ${outside}건 제외(상단 합계 포함) · 배경 띠와 오른쪽 막대는 조회기간 누적 실제 청산이며 시간별 청산 위치가 아님`;
         }
         function render(rows, start, end, partial) {let L = 0, S = 0; for (const r of rows) {if (r.side === 'buy') L += r.value; else S += r.value} const total = L + S; $('long').textContent = money(L) + ' USDT'; $('short').textContent = money(S) + ' USDT'; $('lr').style.width = (total ? L / total * 100 : 0) + '%'; $('sr').style.width = (total ? S / total * 100 : 0) + '%'; $('ratioText').textContent = total ? `롱 ${(L / total * 100).toFixed(1)}% · 숏 ${(S / total * 100).toFixed(1)}%` : '수신 기록 없음'; $('notice').textContent = `조회된 ${rows.length}건 기준 · ${partial ? '조회 한도/페이지 오류로 일부 기록만 표시' : 'API 반환 범위 내 집계'} · ${rows.length ? '가장 오래된 기록 ' + kst(Math.min(...rows.map(r => r.ts))) : '기록 없음'}`; savedRows = rows; savedStart = start; savedEnd = end; draw()}
-        async function refresh() {if (busy) return; busy = true; for (const id of ['symbol', 'hours', 'refresh']) $(id).disabled = true; status('● 데이터 수신 중', 'pending'); const symbol = $('symbol').value, end = Date.now(), start = end - Number($('hours').value) * 3600000; try {const q = await api('/api/v2/mix/market/ticker?productType=USDT-FUTURES&symbol=' + symbol); const t = q[0]; if (!t || !Number.isFinite(Number(t.lastPr))) throw Error('시세 응답 오류'); current = Number(t.lastPr); $('price').textContent = money(current) + ' USDT'; $('quote').textContent = '시세 기준 ' + (Number(t.ts) > 0 ? kst(Number(t.ts)) : '미제공')} catch (e) {current = 0; $('price').textContent = '—'; $('quote').textContent = '시세 수신 실패: ' + e.message} candles = []; try {const hours = Number($('hours').value), g = hours === 1 ? '1m' : hours === 4 ? '5m' : hours === 24 ? '15m' : '1H'; const d = await api('/api/v2/mix/market/candles?symbol=' + symbol + '&productType=USDT-FUTURES&granularity=' + g + '&limit=120'); candles = d.map(r => r.slice(0, 5).map(Number)).filter(r => r.every(Number.isFinite) && r[0] >= start && r[0] <= end).sort((a, b) => a[0] - b[0])} catch (e) {candles = []} try {let rows = [], cursor = '', partial = false; for (let i = 0; i < 10; i++) {let d; try {d = await api('/api/v3/market/liquidations?category=USDT-FUTURES&symbol=' + symbol + '&limit=100' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : '')); if (!Array.isArray(d.list)) throw Error('응답 형식 오류')} catch (e) {if (!rows.length) throw e; partial = true; break} const page = d.list.map(r => ({side: r.side, price: Number(r.price), ts: Number(r.ts), value: Number(r.price) * Number(r.amount)})).filter(r => ['buy', 'sell'].includes(r.side) && Number.isFinite(r.value) && r.value > 0 && r.price > 0 && Number.isFinite(r.ts)); rows.push(...page.filter(r => r.ts >= start && r.ts <= end)); if (!d.list.length || page.some(r => r.ts < start) || !d.cursor) break; if (d.cursor === cursor || i === 9) {partial = true; break} cursor = d.cursor; await new Promise(r => setTimeout(r, 250))} render(rows, start, end, partial); last = Date.now(); status('● ' + (partial ? '부분 수신 ' : '수신 완료 ') + kst(last), partial ? 'pending' : 'ok')} catch (e) {status('● 수신 실패 · ' + (last ? '마지막 성공 ' + kst(last) : '성공 기록 없음'), 'bad'); $('notice').textContent = '오류: ' + e.message + ' · 이전 표시가 남아 있을 수 있음'} finally {busy = false; for (const id of ['symbol', 'hours', 'refresh']) $(id).disabled = false} }
-        function change() {last = 0; current = 0; candles = []; render([], Date.now() - 3600000, Date.now(), false); $('long').textContent = $('short').textContent = '—'; $('notice').textContent = '새 조건 조회 중'; refresh()} $('symbol').onchange = $('hours').onchange = change; $('range').onchange = draw; $('refresh').onclick = refresh; refresh(); setInterval(refresh, 60000);
-    </script>
-</body>
-
-</html>
+        let ctx, generation=0;
+        function stop(){generation++;ctx?.abort();busy=false;}
+        function row(side,price,qty,ts){price=Number(price);qty=Number(qty);ts=Number(ts);return ['buy','sell'].includes(side)&&price>0&&qty>0&&Number.isFinite(price*qty)&&ts>0&&ts<=Date.now()+60000?{side,price,value:price*qty,ts}:null}
+        async function refresh(){if(busy)return;busy=true;const g=generation, c=ctx=new AbortController(),sym=$('symbol').value,end=Date.now(),hours=Number($('hours').value),start=end-hours*3600000,base='https://api.bitget.com',valid=()=>g===generation&&ctx===c&&!c.signal.aborted; $('refresh').disabled=true;status('● 데이터 수신 중','pending');const gran=hours===1?'1m':hours===4?'5m':hours===24?'15m':'1H';const paths=['/api/v2/mix/market/ticker?productType=USDT-FUTURES&symbol='+sym,'/api/v2/mix/market/candles?productType=USDT-FUTURES&symbol='+sym+'&granularity='+gran+'&limit=120'];
+        try{const q=await api(base+paths[0],c);if(!valid())return;const t=q[0];const v=Number(t?.lastPr);if(!(v>0&&Number.isFinite(v)))throw Error('시세 형식 오류');current=v;$('price').textContent=money(v)+' USDT';$('quote').textContent='시세 수신 '+kst(Date.now())}catch(e){if(valid())$('quote').textContent='시세 갱신 실패 · 이전 값 유지: '+e.message}if(!valid())return;
+        try{const d=await api(base+paths[1],c);if(!valid())return;const arr=d;const next=arr.map(r=>r.slice(0,5).map(Number)).filter(r=>r.every(Number.isFinite)&&r[0]>=start&&r[0]<=end).sort((a,b)=>a[0]-b[0]);if(!next.length)throw Error('캔들 없음');candles=next}catch(e){if(valid())$('quote').textContent+=' · 캔들 갱신 실패: '+e.message}if(!valid())return;
+        try{let rows=[],cursor='',partial=false;for(let i=0;i<10;i++){const d=await api(base+'/api/v3/market/liquidations?category=USDT-FUTURES&symbol='+sym+'&limit=100'+(cursor?'&cursor='+encodeURIComponent(cursor):''),c);if(!valid())return;if(!Array.isArray(d.list))throw Error('청산 응답 오류');const page=d.list.filter(x=>!x.symbol||x.symbol===sym).map(x=>row(x.side,x.price,x.amount,x.ts)).filter(Boolean);rows.push(...page.filter(r=>r.ts>=start&&r.ts<=end));if(!d.list.length||page.some(r=>r.ts<start)||!d.cursor)break;if(cursor===d.cursor||i===9){partial=true;break}cursor=d.cursor;await new Promise(r=>setTimeout(r,500))}if(!valid())return;render(rows,start,end,partial);last=Date.now();status('● '+(partial?'부분 수신 ':'수신 완료 ')+kst(last),partial?'pending':'ok')}catch(e){if(valid()){status('● 청산 조회 실패 · '+e.message,'bad');$('notice').textContent='이전 성공 데이터 유지 · '+(last?kst(last):'성공 기록 없음')}}finally{if(valid()&&ctx===c){busy=false;$('refresh').disabled=false}}}
+        function change(){stop();last=0;current=0;candles=[];savedRows=[];savedStart=0;savedEnd=0;$('price').textContent=$('long').textContent=$('short').textContent='—';$('quote').textContent='시세 수신 대기';$('ratioText').textContent='—';$('lr').style.width=$('sr').style.width='0%';$('notice').textContent='새 조건 조회 중';draw();refresh()}
+        $('symbol').onchange=change;$('hours').onchange=change;$('range').onchange=draw;$('refresh').onclick=refresh;change();setInterval(refresh,120000);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',e=>{if(e.persisted)change()});
+    </script></body></html>
