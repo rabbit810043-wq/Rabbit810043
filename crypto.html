@@ -4,6 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KH PRIME | CRYPTO MARKET</title>
 <style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
     * {
         box-sizing: border-box
     }
@@ -194,63 +195,37 @@
         font-size: 19px;
         text-align: left
     }
-
-    .frame-0 {
-        --accent: #69c9ff
-    }
-
-    .frame-1 {
-        --accent: #f4cb70
-    }
-
-    .frame-2 {
-        --accent: #c5a2ff
-    }
-
-    .frame-0,
-    .frame-1,
-    .frame-2 {
-        border-left: 4px solid var(--accent)
-    }
-
-    .frame-title {
-        color: var(--accent);
-        font-size: 19px;
-        background: color-mix(in srgb, var(--accent) 13%, #171717);
-        padding: 6px 10px;
-        border-radius: 5px;
-        white-space: nowrap
-    }
-
+ .frame-0{--accent:#69c9ff}.frame-1{--accent:#f4cb70}.frame-2{--accent:#c5a2ff} .frame-0,.frame-1,.frame-2{border-left:4px solid var(--accent)} .frame-title{color:var(--accent);font-size:19px;background:color-mix(in srgb,var(--accent) 13%,#171717);padding:6px 10px;border-radius:5px;white-space:nowrap} 
     #go {display:block; width:min(60%, 240px); min-height:44px; margin:14px auto 4px; font-size:15px; font-weight:700; border-color:#9b8256;}
     #go:hover {background:#38342d;}
     .loading-dots {display:inline-flex; margin-left:9px; gap:4px; align-items:center; vertical-align:middle; height:18px;}
     .loading-dots i {display:block; width:6px; height:6px; border-radius:50%; background:hsl(var(--h),85%,65%); animation:rainbowWave 1.6s ease-in-out infinite; animation-delay:var(--delay);}
     @keyframes rainbowWave {0%,100% {transform:translateY(0) scale(.85); opacity:.65; filter:hue-rotate(0deg)} 25% {transform:translateY(-5px) scale(1.2); opacity:1; filter:hue-rotate(90deg)} 50% {transform:translateY(0); opacity:.9; filter:hue-rotate(180deg)} 75% {transform:translateY(5px) scale(.85); opacity:.65; filter:hue-rotate(270deg)}}
     @media(prefers-reduced-motion:reduce) {.loading-dots i {animation:none;}}
+
+
+:root{color-scheme:light;--ink:#554737;--muted:#776b59;--line:#e2dbce}
+body{background:#faf7ee;color:var(--ink);font:15px/1.5 'Pretendard','Malgun Gothic',system-ui,sans-serif;padding:12px} main{max-width:620px;background:transparent;border:0;border-radius:0;padding:8px 12px} header,footer{color:var(--muted);font-size:13px} h1{font-size:clamp(23px,5.8vw,30px);font-weight:700;margin:12px 0} small,.signal p,#status,details{color:var(--muted);font-size:13px} .price{color:#62462f;font-size:clamp(30px,8vw,40px);font-weight:700} .panel{border-color:var(--line);padding:12px 0} .safe{color:#426b42}.warn{color:#936015}.wait{color:#776b59}.risk,.up,#error{color:#ad4545}.down{color:#35649a} #change{font-size:18px;font-weight:700} #summary{font-size:23px;font-weight:700} #reason{font-size:13px;color:var(--muted)} button,input,select{font-family:inherit;font-size:16px} #marketFilter,#search,#pick{background:#fffdf7!important;color:var(--ink)!important;border:1px solid #d7cebd!important;border-radius:8px;min-height:44px} #go{background:#718568;color:white;border:0;width:min(80%,280px);font-size:19px} #go:hover{background:#586e50} .metric{grid-template-columns: minmax(78px,1fr) minmax(0,1.5fr) 38px;font-size:14px;border-color:var(--line);padding:6px 0} .metric small{font-size:12px;color:var(--muted)} .metric b{font-weight:700} .metric span{font-weight:600} .frame-0{--accent:#356b8a;--tint:#e8f1f5}.frame-1{--accent:#4d7048;--tint:#eaf0e4}.frame-2{--accent:#76558e;--tint:#f0eaf5}.frame-0,.frame-1,.frame-2{border-left:0;margin-top:12px}.frame-title{background:transparent;color:var(--accent);padding:0;font-size:20px}.frame-head{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;background:var(--tint);padding:8px 10px;border-radius:8px}.frame-score{margin:8px 0;text-align:right;font-size:16px}.receipt{font-size:12px;color:#776b59;white-space:normal;text-align:right}.receipt.ok{color:#426b42}.receipt.fail{color:#ad4545}.receipt.pending{color:#936015}.receipt::before{content:'●';display:inline-block;margin-right:5px}.receipt.flash::before{animation:receiptPulse .6s ease-in-out 3}@keyframes receiptPulse{50%{opacity:.2;transform:scale(.75)}}.bar-date{font-size:12px;color:var(--muted);margin:5px 0}.notice{font-size:13px;color:var(--muted);line-height:1.6;padding:10px 0;margin:8px 0;border-bottom:1px solid var(--line)}.notice strong{color:var(--ink)}.back{display:block;text-align:center;color:#655847;text-decoration:none;margin:22px 0 12px;font-size:16px} @media(max-width:360px){body{padding:6px}main{padding:6px}.metric{font-size:12px}.receipt{font-size:11px}} @media(prefers-reduced-motion:reduce){.receipt.flash::before{animation:none}}
+
+body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em} .price,#summary,#change{font-weight:800;letter-spacing:-.035em} .metric b,.metric span{font-weight:700} .metric small{font-weight:400;font-size:12px} .frame-title{font-weight:800;font-size:21px} .frame-head{padding:10px;gap:10px} .receipt{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%;padding:8px 10px;border-radius:8px;background:#eee8dc;color:#625849;font-size:15px;font-weight:800;line-height:1.4;font-variant-numeric:tabular-nums;text-align:center;overflow-wrap:anywhere} .receipt::before{content:'';width:10px;height:10px;border-radius:50%;background:currentColor;margin:0;flex:none} .receipt.ok{background:#d9f3df;color:#125b2b;border:1px solid #72b887} .receipt.pending{background:#fff0c9;color:#855000;border:1px solid #d9aa4b} .receipt.fail{background:#ffe2df;color:#a12020;border:1px solid #e49a94} .receipt.flash{animation:receiptHighlight .8s ease-in-out 5} .receipt.flash::before{animation:receiptDot .8s ease-in-out 5} .receipt.pending::before{animation:receiptDot 1s ease-in-out infinite} @keyframes receiptHighlight{0%,100%{background:#d9f3df;box-shadow:0 0 0 0 transparent}50%{background:#8de5a3;box-shadow:0 0 0 3px #39a85c55}} @keyframes receiptDot{50%{opacity:.15;transform:scale(1.3)}} .bar-date{font-size:13px;font-weight:600;margin:8px 0} .frame-score{font-weight:800;font-size:17px} @media(max-width:420px){.receipt{font-size:15px;flex:1 1 100%;justify-content:flex-start}.frame-head{gap:7px}.metric{font-size:13px}} @media(prefers-reduced-motion:reduce){.receipt.flash,.receipt.flash::before,.receipt.pending::before{animation:none}}
 </style>
 <main>
     <header><span>완전자동매매 까지 갑니다</span><span id="marketLabel">UPBIT / BTC</span></header>
     <h1 id="stockTitle">비트코인 매매 신호 분석기</h1>
-    <div style="font-size:11px; color:#999999;
-            line-height:1.6; padding:10px 12px;
-            margin:10px 0; background:#1c1c1c;
-            border:1px solid #333333;
-            border-radius:6px;">
-        <strong style="color:#c9a96e;">투자 참고 안내</strong><br>
+    <div class="notice"><strong>투자 참고 안내</strong><br>
         본 분석기는 기술적 지표를 기반으로 투자 참고 정보를
         제공하며, 특정 종목의 매수·매도를 권유하지 않습니다.
         제공되는 시세는 지연되거나 실제 거래가격과 다를 수 있습니다.
     </div>
     <div class="panel"><select id="marketFilter"
             style="width:100%;padding:9px;background:#222;color:#eee;margin-bottom:8px">
-            <option value="ALL">전체 원화마켓</option>
+            <option value="ALL">전체 원화마켓 (비트코인 + 알트코인)</option>
             <option value="BTC">비트코인</option>
             <option value="ALT">알트코인</option>
         </select><input id="search" placeholder="종목명 또는 코드 검색"
             style="width:100%;padding:10px;background:#222;color:#eee;border:1px solid #555;border-radius:6px;box-sizing:border-box"><select
             id="pick" style="width:100%;margin-top:8px;padding:8px;background:#222;color:#eee"></select><button
-            id="go">분석 시작</button> </div><small id="priceLabel">업비트 현재가 (KRW)</small>
+            id="go">분석 시작</button><small id="catalogStatus" role="status">전체 코인 목록 불러오는 중</small></div><small id="priceLabel">업비트 현재가 (KRW)</small>
     <div class="price" id="price">—</div>
     <div id="change">—</div><small>전일 종가(UTC 기준) 대비 등락률 (개인 투자 수익률 아님)</small>
     <div class="panel" style="margin-top:8px">
@@ -268,15 +243,18 @@
         주의, 45 이상 관망, 30 이상 매매 위험, 15 이상 매도 검토, 그 미만 적극 매도 검토. ATR 급변·RSI 극단·밴드 이탈 시 매수 신호는 매매 주의로 제한합니다. 점수는 수익 확률이
         아닙니다. 현물 매수 관점, 자체 규칙, 백테스트 미실시. 현재가 30초, 1시간봉 45초, 일봉 5분, 주봉 10분 목표. 진행 중인 봉의 신호는
         마감 전 바뀔 수 있으며 거래량은 경과시간으로 보정하지 않습니다. 업비트 공식 공개 API 사용. 연결 제한 및 시세 지연 가능. 일봉·주봉은 업비트 기준이며 거래는 24시간 진행됩니다.
-    </details>
-    <footer><span>© 2026 인생은 즐거워</span><span>UPBIT THANK YOU</span></footer>
+    <p>수신 시간은 브라우저가 데이터를 받은 한국시간(KST)이며 최근 봉 시작 시각과 다릅니다. 전체 목록은 종목 선택용이며 분석은 선택한 한 종목에 대해 실행됩니다.</p></details>
+    <a class="back" href="analysis.html">← 분석기 선택으로 돌아가기</a><footer><span>© 2026 인생은 즐거워</span><span>UPBIT THANK YOU</span></footer>
 </main>
 <script>
     const $ = id => document.getElementById(id), frames = [['1시간봉', 'minutes/60'], ['일봉', 'days'], ['주봉', 'weeks']], fmt = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 8});
     const loadingDots = '<span class="loading-dots" aria-hidden="true"><i style="--h:0;--delay:0.00s"></i><i style="--h:36;--delay:-0.12s"></i><i style="--h:72;--delay:-0.24s"></i><i style="--h:108;--delay:-0.36s"></i><i style="--h:144;--delay:-0.48s"></i><i style="--h:180;--delay:-0.60s"></i><i style="--h:216;--delay:-0.72s"></i><i style="--h:252;--delay:-0.84s"></i><i style="--h:288;--delay:-0.96s"></i><i style="--h:324;--delay:-1.08s"></i></span>';
     function grade(n) {return n >= 85 ? ['적극 매수 검토', 'safe'] : n >= 70 ? ['매수 시도', 'safe'] : n >= 55 ? ['매매 주의', 'warn'] : n >= 45 ? ['관망', 'wait'] : n >= 30 ? ['매매 위험', 'warn'] : n >= 15 ? ['매도 검토', 'risk'] : ['적극 매도 검토', 'risk']}
     function set(id, n, warning = false) {let [label, cls] = grade(n); if (warning && n >= 70) {label = '매매 주의'; cls = 'warn'} $(id).className = 'tag ' + cls; $(id).textContent = '매수 타점 적합도 ' + n + '% · ' + label}
-    $('signals').innerHTML = frames.map(([name], i) => `<div class="panel frame-${i}"><div class="signal"><b class="frame-title">${name}</b><span class="tag wait" id="sig${i}">분석 대기</span></div><div id="detail${i}" class="metrics">데이터 수신 대기<span class="loading-dots" aria-hidden="true"><i style="--h:0;--delay:0.00s"></i><i style="--h:36;--delay:-0.12s"></i><i style="--h:72;--delay:-0.24s"></i><i style="--h:108;--delay:-0.36s"></i><i style="--h:144;--delay:-0.48s"></i><i style="--h:180;--delay:-0.60s"></i><i style="--h:216;--delay:-0.72s"></i><i style="--h:252;--delay:-0.84s"></i><i style="--h:288;--delay:-0.96s"></i><i style="--h:324;--delay:-1.08s"></i></span></div></div>`).join('');
+    $('signals').innerHTML = frames.map(([name], i) => `<div class="panel frame-${i}"><div class="frame-head"><b class="frame-title">${name}</b><span class="receipt" id="received${i}">수신 대기</span></div><div class="bar-date" id="barDate${i}">최근 봉 기준: —</div><div class="frame-score"><span class="tag wait" id="sig${i}">분석 대기</span></div><div id="detail${i}" class="metrics">데이터 수신 대기${loadingDots}</div></div>`).join('');
+    const kst = t => new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).format(new Date(t));
+    const received = frames.map(()=>0);
+    function receipt(i,state){const el=$('received'+i);el.className='receipt '+state;el.textContent=(state==='ok'?'수신 ':state==='fail'?'수신 실패 · 마지막 성공 ':state==='pending'?'수신 중 · 마지막 성공 ':'수신 대기')+(received[i]?kst(received[i]):state==='idle'?'':'—');if(state==='ok'){void el.offsetWidth;el.classList.add('flash');}}
     function analyze(rows, i) {
         const bars = rows.slice().reverse();
         const c = bars.map(x => x.trade_price), v = bars.map(x => x.candle_acc_trade_volume);
@@ -335,18 +313,17 @@
         return rows;
     }
     function summary() {if (results.filter(Boolean).length !== frames.length) {$('summary').className = 'wait'; $('summary').textContent = '판단 보류'; $('reason').textContent = '3개 시간봉 수신 대기'; return } const n = Math.round(results.reduce((sum, x, i) => sum + x.score * [.5, .3, .2][i], 0)); const warning = results.some(x => x.warning); set('summary', n, warning); $('reason').textContent = '1시간 50% · 일 30% · 주 20%' + (warning ? ' · 과열/변동성 주의' : '') + ' · 수익 확률 아님'}
-    async function tick() {if (busy || switching) return; busy = true; let i = due.reduce((best, x, j) => x <= Date.now() && (best < 0 || x < due[best]) ? j : best, -1); try {if (i >= 0) {$('sig' + i).textContent = 'API 수신 대기'; if (!results[i]) $('detail' + i).innerHTML = '데이터 수신 중'+loadingDots; const a = analyze(await api('candles/' + frames[i][1] + '?market=' + symbol + '&count=200'), i); results[i] = a; set('sig' + i, a.score, a.warning); $('detail' + i).innerHTML = a.metrics.map(([k, v, why], j) => {const vote = a.votes[j], label = j === 7 ? (a.volatile ? '나쁨' : '보통') : vote > 0 ? '좋음' : vote < 0 ? '나쁨' : '보통', cls = j === 7 ? (a.volatile ? 'warn' : 'wait') : vote > 0 ? 'safe' : vote < 0 ? 'risk' : 'wait'; return `<div class=metric><b>${k}</b><span>${v}</span><b class=${cls}>${label}</b><small>${why}</small></div>`}).join('') + (a.warning ? '<div class=warn>과열 또는 변동성 주의 · 매수 신호 제한</div>' : '') + '<small>분석 ' + new Date().toLocaleTimeString('ko-KR') + ' · ' + frameSource[['hour', 'day', 'week'][i]] + ' · ' + ['45초', '5분', '10분'][i] + ' 주기</small>'; due[i] = Date.now() + intervals[i]; summary(); $('error').textContent = ''}} catch (e) {$('error').textContent = 'API 오류: ' + e.message + ' · 자동 재시도'; if (i >= 0) {results[i] = null; due[i] = Date.now() + 60000; $('sig' + i).className = 'tag wait'; $('sig' + i).textContent = '갱신 실패'; $('detail' + i).textContent = '데이터 확인 필요'; summary()} else {$('status').textContent = '갱신 지연 · 이전 시세 주의'} } finally {busy = false} }
+    async function tick() {if (busy || switching) return; busy = true; let i = due.reduce((best, x, j) => x <= Date.now() && (best < 0 || x < due[best]) ? j : best, -1); try {if (i >= 0) {$('sig' + i).textContent = 'API 수신 대기'; if (!results[i]) $('detail' + i).innerHTML = '데이터 수신 중'+loadingDots; receipt(i,'pending'); const rows=await api('candles/' + frames[i][1] + '?market=' + symbol + '&count=200'); const arrived=Date.now(); const a=analyze(rows,i); received[i]=arrived; receipt(i,'ok'); const bar=rows[0].candle_date_time_kst; $('barDate'+i).textContent='최근 봉 시작: '+(bar ? bar.replace('T',' ')+' · KST' : '제공처 시각 미제공'); results[i] = a; set('sig' + i, a.score, a.warning); $('detail' + i).innerHTML = a.metrics.map(([k, v, why], j) => {const vote = a.votes[j], label = j === 7 ? (a.volatile ? '나쁨' : '보통') : vote > 0 ? '좋음' : vote < 0 ? '나쁨' : '보통', cls = j === 7 ? (a.volatile ? 'warn' : 'wait') : vote > 0 ? 'safe' : vote < 0 ? 'risk' : 'wait'; return `<div class=metric><b>${k}</b><span>${v}</span><b class=${cls}>${label}</b><small>${why}</small></div>`}).join('') + (a.warning ? '<div class=warn>과열 또는 변동성 주의 · 매수 신호 제한</div>' : '') + '<small>출처: ' + frameSource[['hour', 'day', 'week'][i]] + ' · ' + ['45초', '5분', '10분'][i] + ' 주기</small>'; due[i] = Date.now() + intervals[i]; summary(); $('error').textContent = ''}} catch (e) {$('error').textContent = 'API 오류: ' + e.message + ' · 자동 재시도'; if (i >= 0) {receipt(i,'fail'); results[i] = null; due[i] = Date.now() + 60000; $('sig' + i).className = 'tag wait'; $('sig' + i).textContent = '갱신 실패'; $('detail' + i).textContent = '데이터 확인 필요'; summary()} else {$('status').textContent = '갱신 지연 · 이전 시세 주의'} } finally {busy = false} }
     async function priceTick() {if (priceBusy || switching) return; priceBusy = true; try {const [t] = await api('ticker?markets=' + symbol); if (!Number.isFinite(t.trade_price) || !Number.isFinite(t.signed_change_rate)) throw Error('시세 응답 오류'); $('priceLabel').textContent = '업비트 현재가 (KRW)'; $('price').textContent = fmt.format(t.trade_price) + '원'; const pct = t.signed_change_rate * 100; $('change').textContent = (pct > 0 ? '+' : '') + pct.toFixed(2) + '%'; $('change').className = pct > 0 ? 'up' : pct < 0 ? 'down' : 'wait'; $('status').textContent = quoteSource + ' · ' + (quoteTime ? '시세 기준 ' + new Date(quoteTime * 1000).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}) : '시세 기준시각 미제공') + ' · 지연 가능'} catch (e) {$('status').textContent = '시세 갱신 실패 · ' + e.message} finally {priceBusy = false} }
 
     let symbol = 'KRW-BTC', switching = false;
-    let catalog = new Map([['KRW-BTC', '비트코인']]);
-    function options() {const q = $('search').value.trim().toLowerCase(), m = $('marketFilter').value, old = $('pick').value; const hits = [...catalog].filter(([c, n]) => (m === 'ALL' || (m === 'BTC' ? c === 'KRW-BTC' : c !== 'KRW-BTC')) && (!q || c.toLowerCase().includes(q) || n.toLowerCase().includes(q))).sort((a, b) => a[1].localeCompare(b[1], 'ko')); $('pick').replaceChildren(...hits.map(([c, n]) => new Option(n + ' · ' + c, c))); if (hits.some(([c]) => c === old)) $('pick').value = old; else if (!q && hits.some(([c]) => c === symbol)) $('pick').value = symbol;}
-    async function loadMarkets() {try {const rows = await request('market/all?is_details=false'); const entries = rows.filter(x => /^KRW-[A-Z0-9]+$/.test(x.market) && typeof x.korean_name === 'string').map(x => [x.market, x.korean_name]); if (!entries.length) throw Error('목록 없음'); catalog = new Map(entries); options();} catch (e) {$('error').textContent = '코인 목록 수집 실패: ' + e.message + ' · 자동 재시도'; setTimeout(loadMarkets, 60000);} }
-    async function selectStock(c) {if (switching || !/^KRW-[A-Z0-9]+$/.test(c)) return; switching = true; try {while (busy || priceBusy) await new Promise(r => setTimeout(r, 100)); symbol = c; results = []; due = frames.map(() => 0); cooldown = {}; frameSource = {}; quoteTime = 0; quoteSource = ''; $('stockTitle').textContent = (catalog.get(c) || c) + ' 매매 신호 분석기'; $('marketLabel').textContent = 'UPBIT / ' + c.slice(4); $('price').textContent = '—'; $('change').textContent = '—'; $('change').className = 'wait'; $('status').textContent = '연결 대기'; $('error').textContent = ''; frames.forEach((_, i) => {$('sig' + i).className = 'tag wait'; $('sig' + i).textContent = '분석 대기'; $('detail' + i).innerHTML = '데이터 수신 대기'+loadingDots}); summary();} finally {switching = false} priceTick(); tick();}
+    let catalog = new Map([['KRW-BTC', '비트코인']]); let catalogReady=false;
+    function options() {const q = $('search').value.trim().toLowerCase(), m = $('marketFilter').value, old = $('pick').value; const hits = [...catalog].filter(([c, n]) => (m === 'ALL' || (m === 'BTC' ? c === 'KRW-BTC' : c !== 'KRW-BTC')) && (!q || c.toLowerCase().includes(q) || n.toLowerCase().includes(q))).sort((a,b)=>a[0]==='KRW-BTC'?-1:b[0]==='KRW-BTC'?1:a[1].localeCompare(b[1],'ko')); $('catalogStatus').textContent=catalogReady?'원화마켓 '+catalog.size+'개 · 표시 '+hits.length+'개':'전체 코인 목록 수신 대기 · 현재 '+hits.length+'개'; $('pick').replaceChildren(...hits.map(([c, n]) => new Option(n + ' · ' + c, c))); if (hits.some(([c]) => c === old)) $('pick').value = old; else if (!q && hits.some(([c]) => c === symbol)) $('pick').value = symbol;}
+    async function loadMarkets() {try {const rows = await request('market/all?is_details=false'); const entries = rows.filter(x => /^KRW-[A-Z0-9]+$/.test(x.market) && typeof x.korean_name === 'string').map(x => [x.market, x.korean_name]); if (!entries.length) throw Error('목록 없음'); catalog = new Map(entries); catalogReady=true; options();} catch (e) {$('catalogStatus').textContent='전체 목록 수신 실패 · 60초 후 재시도'; $('error').textContent = '코인 목록 수집 실패: ' + e.message + ' · 자동 재시도'; setTimeout(loadMarkets, 60000);} }
+    async function selectStock(c) {if (switching || !/^KRW-[A-Z0-9]+$/.test(c)) return; switching = true; try {while (busy || priceBusy) await new Promise(r => setTimeout(r, 100)); symbol = c; results = []; due = frames.map(() => 0); cooldown = {}; frameSource = {}; quoteTime = 0; quoteSource = ''; $('stockTitle').textContent = (catalog.get(c) || c) + ' 매매 신호 분석기'; $('marketLabel').textContent = 'UPBIT / ' + c.slice(4); $('price').textContent = '—'; $('change').textContent = '—'; $('change').className = 'wait'; $('status').textContent = '연결 대기'; $('error').textContent = ''; frames.forEach((_, i) => {received[i]=0;receipt(i,'idle');$('barDate'+i).textContent='최근 봉 기준: —';$('sig' + i).className = 'tag wait'; $('sig' + i).textContent = '분석 대기'; $('detail' + i).innerHTML = '데이터 수신 대기'+loadingDots}); summary();} finally {switching = false} priceTick(); tick();}
     $('marketFilter').onchange = options; $('search').oninput = options; $('go').onclick = () => {const q = $('search').value.trim().toUpperCase(); selectStock(/^KRW-[A-Z0-9]+$/.test(q) ? q : $('pick').value)}; $('pick').ondblclick = () => selectStock($('pick').value); $('search').onkeydown = e => {if (e.key === 'Enter') $('go').click()};
     options();
-    priceTick(); tick();
-    setTimeout(loadMarkets, 1200);
+    loadMarkets(); priceTick(); tick();
     setInterval(priceTick, 30000); setInterval(tick, 1100); 
 </script>
 

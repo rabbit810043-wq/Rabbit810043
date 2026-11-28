@@ -1,85 +1,39 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="ko">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>김규현 개인 프로젝트</title>
-    <style>
-        * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url("indexbb.jpg") center center / cover no-repeat;
-            color: #eee;
-            font: 16px system-ui, sans-serif;
-            min-height: 100vh;
-            display: grid;
-            place-items: center
-        }
-
-        main {
-            width: min(92%, 560px);
-            padding: 32px 24px;
-            background: #191c22;
-            border: 1px solid #34373d;
-            border-radius: 20px
-        }
-
-        h1 {
-            text-align: center;
-            color: #e8d5af;
-            letter-spacing: 5px;
-            margin: 20px 0 8px
-        }
-
-        p,
-        footer {
-            text-align: center;
-            color: #a5a9b0;
-            font-size: 12px
-        }
-
-        nav {
-            display: grid;
-            gap: 14px;
-            margin: 40px 0
-        }
-
-        a {
-            display: block;
-            padding: 24px;
-            border: 1px solid #776b55;
-            border-radius: 12px;
-            color: #e8d5af;
-            text-decoration: none;
-            font-weight: bold
-        }
-
-        a:hover,
-        a:focus-visible {
-            background: #292b30
-        }
-
-        small {
-            display: block;
-            color: #b9bdc4;
-            font-weight: normal;
-            margin-top: 8px
-        }
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>김규현 개인 프로젝트</title>
+<style>
+        @import url('https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap');
+        * { box-sizing: border-box; }
+        body { margin:0; background:#faf7ee; color:#655847; font:16px 'Gowun Dodum',sans-serif; min-height:100vh; }
+        main { width:min(100%,620px); margin:0 auto; padding:clamp(16px,4vw,32px) clamp(16px,5vw,26px) 32px; }
+        .hero { display:block; width:100%; height:auto; aspect-ratio:1649/928; object-fit:contain; object-position:center; border-radius:16px; background:#e8e4d7; }
+        h1 { font:400 clamp(30px,7vw,42px) 'Jua',sans-serif; text-align:center; margin:28px 0 8px; color:#655847; }
+        p { text-align:center; color:#82745f; font-size:15px; margin:0; line-height:1.7; }
+        nav { margin:32px 0 26px; border-top:1px solid #e2dbce; }
+        nav a { display:flex; align-items:center; gap:15px; padding:23px 5px; border-bottom:1px solid #e2dbce; color:#655847; text-decoration:none; transition:color .2s; }
+        nav a:hover,nav a:focus-visible { color:#657b54; }
+        nav a:focus-visible { outline:2px solid #657b54; outline-offset:3px; }
+        .menu-icon { width:30px; height:30px; flex:none; color:#89967b; }
+        .menu-copy { flex:1; min-width:0; }
+        .menu-title { display:block; font:400 23px 'Jua',sans-serif; }
+        small { display:block; font-size:13px; color:#82745f; margin-top:5px; line-height:1.5; }
+        .arrow { color:#998a75; font-size:24px; }
+        footer { text-align:center; color:#82745f; font-size:12px; padding:15px 0; }
+        @media(max-width:360px) { main { padding:16px 16px 24px; } nav a { gap:10px; } .menu-title { font-size:21px; } }
+        @media(max-width:480px) { h1 { margin-top:23px; } nav { margin:25px 0 18px; } nav a { padding:20px 3px; } .hero { border-radius:12px; } }
+        @media(prefers-reduced-motion:reduce) { nav a { transition:none; } }
     </style>
 </head>
-
 <body>
-    <main>
-        <h1>보조 지표 분석기</h1>
-        <p>하나의 생각에서 시작된 무한한 가능성 </p>
-        <nav><a href="analysis.html">8대 보조지표
-                분석 <small>국내주식 · 나스닥 · 암호화폐</small></a><a href="calculator.html">물타기 계산기 <small>평균 매입단가 및 추가 매수 계산</small></a></nav>
-        <footer>© 2026 MADE BY 김규현</footer>
-    </main>
+<main><img alt="햇살 아래 피어난 코스모스 꽃밭" class="hero" height="928" src="indexbb.jpg" width="1649"/>
+<h1>보조 지표 분석기</h1>
+<p>하나의 생각에서 시작된 무한한 가능성 </p>
+<nav><a href="analysis.html"><svg aria-hidden="true" class="menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"></path></svg><span class="menu-copy"><span class="menu-title">8대 보조지표 분석</span><small>국내주식 · 나스닥 · 암호화폐</small></span><span aria-hidden="true" class="arrow">›</span></a><a href="calculator.html"><svg aria-hidden="true" class="menu-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" viewBox="0 0 24 24"><rect height="20" rx="2" width="14" x="5" y="2"></rect><path d="M8 6h8M9 11h.01M15 11h.01M9 15h.01M15 15h.01M9 19h.01M15 19h.01" stroke-width="2.5"></path></svg><span class="menu-copy"><span class="menu-title">물타기 계산기</span><small>평균 매입단가 및 추가 매수 계산</small></span><span aria-hidden="true" class="arrow">›</span></a></nav>
+<footer>© 2026 MADE BY 김규현</footer>
+</main>
 </body>
-
 </html>

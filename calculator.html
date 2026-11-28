@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>물타기 계산기 | KH</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
     <style>
         :root {
             --ink: #182235;
@@ -227,32 +228,37 @@
             }
         }
     
-        :root { color-scheme: dark; --ink:#eee; --blue:#69c9ff; --red:#e8d5af; --line:#39362f; }
-        body { background:#101216; padding:10px; font-size:14px; }
-        main { max-width:560px; background:#191c22; border-radius:16px; padding:16px; box-shadow:none; }
-        header { gap:10px; align-items:flex-start; }
-        header small, footer small { color:#bfa575; }
-        h1 { color:#e8d5af; font-size:clamp(18px,5vw,23px); margin:7px 0 2px; }
-        h2 { color:#e8d5af; font-size:15px; margin-bottom:10px; }
-        small,label { color:#a2a7b2; font-size:12px; }
-        .layout { grid-template-columns:minmax(0,1fr); gap:14px; }
-        .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-        input { background:#22252c; border:1px solid #48464a; border-radius:8px; min-height:44px; padding:10px; font-size:16px; font-variant-numeric:tabular-nums; margin:5px 0 9px; }
-        input:focus { outline:2px solid #9b8256; border-color:#e8d5af; }
-        section+section { margin-top:12px; padding-top:12px; }
-        .result { background:#29251e; border:1px solid #776b55; padding:12px; border-radius:10px; color:#e8d5af; }
-        .big { font-size:clamp(24px,7vw,32px); overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
-        .recovery { background:#202c28; border-color:#38574a; color:#65d6a0; }
-        .recovery small { color:#65d6a0; }
-        .chart { background:#15181d; padding:12px; border-radius:12px; }
-        .charthead b { color:#bfa575; font-size:12px; letter-spacing:1px; }
+        :root { color-scheme: light; --ink:#655847; --blue:#496b79; --red:#80573e; --line:#e2dbce; }
+        body { background:#faf7ee; padding:16px; font:16px/1.5 'Jua',sans-serif; }
+        main { max-width:620px; background:transparent; border:0; border-radius:0; padding:12px 8px; box-shadow:none; }
+        header { display:block; text-align:center; padding:12px 0; }
+        header small, footer small { color:#82745f; }
+        h1 { color:#655847; font-size:clamp(24px,6vw,32px); margin:8px 0; font-weight:400; }
+        h2 { color:#655847; font-size:21px; margin-bottom:10px; font-weight:400; }
+        small,label { color:#756854; font-size:14px; }
+        .layout { grid-template-columns:minmax(0,1fr); gap:22px; padding-top:20px; }
+        .grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+        input { background:#fffdf7; border:1px solid #d9d0c0; border-radius:9px; min-height:46px; padding:10px; font-size:18px; font-variant-numeric:tabular-nums; margin:5px 0 10px; }
+        input:focus { outline:2px solid #a5b49a; border-color:#78896b; }
+        section+section { margin-top:14px; padding-top:14px; }
+        .result { background:transparent; border:0; border-top:1px solid var(--line); padding:14px 2px; border-radius:0; color:#80573e; }
+        .big { font-size:clamp(28px,7vw,36px); overflow-wrap:anywhere; font-weight:400; font-variant-numeric:tabular-nums; }
+        .recovery { color:#496b43; }
+        .recovery small { color:#496b43; }
+        .chart { background:transparent; border:0; border-top:1px solid var(--line); padding:14px 0; border-radius:0; }
+        .charthead b { color:#655847; font-size:14px; letter-spacing:1px; }
         .plot { height:330px; }
-        .price { color:#101216; border-radius:5px; }
-        .tag { font-variant-numeric:tabular-nums; }
-        .summary { gap:8px; padding-top:9px; margin-top:8px; }
-        .summary b { color:#e8d5af; overflow-wrap:anywhere; text-align:right; }
-        .error { color:#ff8585; }
-        @media(max-width:360px) { body {padding:6px} main {padding:10px} .chart {padding:7px} .plot svg {width:calc(100% - 100px)} .tag {width:100px} }
+        .price { color:#fff; border-radius:5px; font-size:14px; }
+        .tag { font-size:12px; font-variant-numeric:tabular-nums; }
+        .tag .quantity { font-size:12px; }
+        .summary { gap:8px; padding-top:9px; margin-top:8px; font-size:17px; }
+        .summary b { color:#655847; overflow-wrap:anywhere; text-align:right; }
+        .error { color:#a63e38; font-size:13px; }
+        footer { padding-top:14px; }
+        .back { display:block; text-align:center; color:#655847; text-decoration:none; padding:16px 0; }
+        .back:hover { color:#496b43; }
+        @media(max-width:360px) { body {padding:8px} main {padding:8px 4px} .plot svg {width:calc(100% - 100px)} .tag {width:100px} }
+        @media(max-width:300px) { .grid {grid-template-columns:1fr} }
     </style>
 </head>
 
@@ -289,18 +295,18 @@
                 <div class="charthead"><b>PRICE ANALYSIS</b><small>KRW</small></div>
                 <div class="plot"><svg id="graph" viewBox="0 0 220 330" preserveAspectRatio="none"
                         aria-label="평단 가격 비교 차트"></svg>
-                    <div class="tag" id="tagA" style="color:#b9bdc4">
-                        <div class="price" style="background:#b9bdc4" id="priceA"></div>
+                    <div class="tag" id="tagA" style="color:#756854">
+                        <div class="price" style="background:#756854" id="priceA"></div>
                         <div class="amount quantity" id="qtyA"></div>
                         <div class="amount" id="moneyA"></div>
                     </div>
-                    <div class="tag" id="tagB" style="color:#69c9ff">
-                        <div class="price" style="background:#69c9ff" id="priceB"></div>
+                    <div class="tag" id="tagB" style="color:#496b79">
+                        <div class="price" style="background:#496b79" id="priceB"></div>
                         <div class="amount quantity" id="qtyB"></div>
                         <div class="amount" id="moneyB"></div>
                     </div>
-                    <div class="tag" id="tagR" style="color:#e8d5af">
-                        <div class="price" style="background:#e8d5af" id="priceR"></div>
+                    <div class="tag" id="tagR" style="color:#80573e">
+                        <div class="price" style="background:#80573e" id="priceR"></div>
                         <div class="amount" id="qtyR"></div>
                         <div class="amount" id="moneyR"></div>
                     </div>
@@ -310,6 +316,7 @@
             </div>
         </div>
         <footer><small>수수료 및 세금 제외</small><small>© 물타기는 조심조심</small></footer>
+        <a class="back" href="index.html">← 처음으로 돌아가기</a>
     </main>
     <script>
         const $ = id => document.getElementById(id);
@@ -325,13 +332,13 @@
             put('error', valid ? '' : '가격은 양수, 수량·투자금은 0 이상으로 입력하세요.'); const rise = valid ? Math.max(0, (avg / b.p - 1) * 100) : NaN;
             put('avg', valid ? fmt(avg) + '원' : '—'); put('rise', valid ? '+' + fmt(rise) + '%' : '—'); put('total', valid ? fmt(total) + '원' : '—'); put('qty', valid ? fmt(qty, 8) : '—');
             for (const [id, v, d, s] of [['priceA', a.p, 1, ''], ['priceB', b.p, 1, ''], ['priceR', avg, 1, ''], ['moneyA', a.m, 1, '원'], ['moneyB', b.m, 1, '원'], ['moneyR', total, 1, '원'], ['qtyA', a.q, 8, ''], ['qtyB', b.q, 8, ''], ['qtyR', qty, 8, '']]) put(id, valid ? (id.startsWith('qty') ? '수량 ' : '') + fmt(v, d) + s : '—');
-            const levels = [{ id: 'A', v: a.p, c: '#b9bdc4', t: '기존 평단' }, { id: 'B', v: b.p, c: '#69c9ff', t: '물타기 가격' }, { id: 'R', v: avg, c: '#e8d5af', t: '재형성 평단' }].sort((x, y) => y.v - x.v);
-            let svg = ''; for (let i = 0; i <= 330; i += 30)svg += `<path d="M0 ${i} H220" stroke="#30343c" stroke-width=".8"/>`; for (let i = 0; i <= 220; i += 44)svg += `<path d="M${i} 0 V330" stroke="#30343c" stroke-width=".8"/>`;
+            const levels = [{ id: 'A', v: a.p, c: '#756854', t: '기존 평단' }, { id: 'B', v: b.p, c: '#496b79', t: '물타기 가격' }, { id: 'R', v: avg, c: '#80573e', t: '재형성 평단' }].sort((x, y) => y.v - x.v);
+            let svg = ''; for (let i = 0; i <= 330; i += 30)svg += `<path d="M0 ${i} H220" stroke="#e2dbce" stroke-width=".8"/>`; for (let i = 0; i <= 220; i += 44)svg += `<path d="M${i} 0 V330" stroke="#e2dbce" stroke-width=".8"/>`;
             if (!valid) { $('graph').innerHTML = svg; levels.forEach((d, i) => $('tag' + d.id).style.top = (20 + i * 95) + 'px'); return; }
             const hi = Math.max(a.p, b.p, avg), lo = Math.min(a.p, b.p, avg), y = v => hi === lo ? 145 : 30 + 220 * (hi - v) / (hi - lo); const positions = []; levels.forEach((d, i) => positions.push(Math.max(y(d.v), i ? positions[i - 1] + 65 : 30))); const shift = Math.max(0, positions[2] - 250); positions.forEach((v, i) => positions[i] = v - shift);
-            svg += `<rect x="0" y="${Math.min(y(avg), y(b.p))}" width="220" height="${Math.abs(y(avg) - y(b.p))}" fill="#69c9ff" opacity=".08"/>`;
-            levels.forEach((d, i) => { const yy = y(d.v), ly = positions[i]; $('tag' + d.id).style.top = (ly - 12) + 'px'; svg += `<path d="M0 ${yy} H200" stroke="${d.c}" stroke-width="${d.id === 'R' ? 2 : 1.3}" stroke-dasharray="${d.id === 'R' ? 'none' : '5 3'}"/><path d="M200 ${yy} L220 ${ly}" fill="none" stroke="${d.c}"/><text x="4" y="${ly - 6}" font-size="11" font-weight="bold" fill="${d.c}">${d.t}</text>`; });
-            if (y(b.p) - y(avg) > 38) { const top = y(avg) + 7, bot = y(b.p) - 7; svg += `<path d="M170 ${bot} V${top} M165 ${top + 6} L170 ${top} L175 ${top + 6}" stroke="#a2a7b2" fill="none"/><text x="160" y="${(top + bot) / 2 + 4}" text-anchor="end" fill="#65d6a0" font-size="12" font-weight="bold">+${fmt(rise)}%</text>`; } $('graph').innerHTML = svg;
+            svg += `<rect x="0" y="${Math.min(y(avg), y(b.p))}" width="220" height="${Math.abs(y(avg) - y(b.p))}" fill="#496b79" opacity=".08"/>`;
+            levels.forEach((d, i) => { const yy = y(d.v), ly = positions[i]; $('tag' + d.id).style.top = (ly - 12) + 'px'; svg += `<path d="M0 ${yy} H200" stroke="${d.c}" stroke-width="${d.id === 'R' ? 2 : 1.3}" stroke-dasharray="${d.id === 'R' ? 'none' : '5 3'}"/><path d="M200 ${yy} L220 ${ly}" fill="none" stroke="${d.c}"/><text x="4" y="${ly - 6}" font-size="11" font-family="Jua, sans-serif" font-weight="normal" fill="${d.c}">${d.t}</text>`; });
+            if (y(b.p) - y(avg) > 38) { const top = y(avg) + 7, bot = y(b.p) - 7; svg += `<path d="M170 ${bot} V${top} M165 ${top + 6} L170 ${top} L175 ${top + 6}" stroke="#82745f" fill="none"/><text x="160" y="${(top + bot) / 2 + 4}" text-anchor="end" fill="#496b43" font-size="12" font-weight="bold">+${fmt(rise)}%</text>`; } $('graph').innerHTML = svg;
         }
         for (const k of ['a', 'b']) for (const f of ['p', 'q', 'm']) { const el = $(k + f); el.addEventListener('input', () => sync(k, f)); el.addEventListener('blur', () => { const v = read(k + f); if (Number.isFinite(v)) el.value = fmt(v, 8); render(); }); }
         render();
