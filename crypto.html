@@ -246,6 +246,7 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
     <p>수신 시간은 브라우저가 데이터를 받은 한국시간(KST)이며 최근 봉 시작 시각과 다릅니다. 전체 목록은 종목 선택용이며 분석은 선택한 한 종목에 대해 실행됩니다.</p></details>
     <a class="back" href="analysis.html">← 분석기 선택으로 돌아가기</a><footer><span>© 2026 인생은 즐거워</span><span>UPBIT THANK YOU</span></footer>
 </main>
+<script src="api-manager.js?v=1.1.0"></script>
 <script>
     const $ = id => document.getElementById(id), frames = [['1시간봉', 'minutes/60'], ['일봉', 'days'], ['주봉', 'weeks']], fmt = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 8});
     const loadingDots = '<span class="loading-dots" aria-hidden="true"><i style="--h:0;--delay:0.00s"></i><i style="--h:36;--delay:-0.12s"></i><i style="--h:72;--delay:-0.24s"></i><i style="--h:108;--delay:-0.36s"></i><i style="--h:144;--delay:-0.48s"></i><i style="--h:180;--delay:-0.60s"></i><i style="--h:216;--delay:-0.72s"></i><i style="--h:252;--delay:-0.84s"></i><i style="--h:288;--delay:-0.96s"></i><i style="--h:324;--delay:-1.08s"></i></span>';
@@ -276,37 +277,8 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
     let busy = false, priceBusy = false, results = [], due = frames.map(() => 0);
     let quoteTime = 0;
     let quoteSource = '', frameSource = {}, cooldown = {};
-    // All REST requests share a single queue and rate-limit window.
-    let queue = Promise.resolve(), nextRequest = 0;
-    const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
     let generation=0, activeController=null;
-    function request(path, gen=null) {
-        const job = queue.then(async () => {
-            await sleep(Math.max(0, nextRequest - Date.now()));
-            if(gen!==null && gen!==generation) throw Error("종목 변경");
-            const controller = new AbortController();
-            if(gen!==null) activeController=controller;
-            const timeout = setTimeout(() => controller.abort(), 15000);
-            nextRequest = Date.now() + 11000;
-            try {
-                const r = await fetch('https://api.upbit.com/v1/' + path, {credentials: 'omit', cache: 'no-store', signal: controller.signal});
-                if (!r.ok) {
-                    if (r.status === 429 || r.status === 418) {
-                        const retry = Number(r.headers.get('Retry-After')) || 0;
-                        nextRequest = Math.max(nextRequest, Date.now() + Math.max(60000, retry * 1000));
-                    }
-                    throw Error('HTTP ' + r.status + ' (' + path.split('?')[0] + ')');
-                }
-                return await r.json();
-            } catch (e) {
-                if (e.name === 'AbortError') throw Error('API 응답 시간 초과');
-                if (e instanceof TypeError) { nextRequest = Math.max(nextRequest, Date.now() + 30000); throw Error('네트워크 또는 CORS 차단 (F12 콘솔 확인)'); }
-                throw e;
-            } finally { clearTimeout(timeout); if(activeController===controller) activeController=null; }
-        });
-        queue = job.catch(() => {});
-        return job;
-    }
+    async function request(path,gen=null){if(gen!==null&&gen!==generation)throw Error('종목 변경');const c=new AbortController();if(gen!==null)activeController=c;try{return (await APIManager.request('https://api.upbit.com/v1/'+path,{provider:'upbit',signal:c.signal,retries:0})).data;}finally{if(activeController===c)activeController=null;}}
     async function api(path, gen=generation) {
         const ticker = path.startsWith('ticker'), key = ticker ? 'quote' : path.includes('minutes/60') ? 'hour' : path.includes('weeks') ? 'week' : 'day';
         const rows = await request(path,gen);

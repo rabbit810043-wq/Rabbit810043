@@ -547,6 +547,7 @@
     분석 결과는 투자 참고용이며, 모든 투자 판단과 책임은 투자자 본인에게 있습니다
 </footer>
 </main>
+<script src="api-manager.js?v=1.1.0"></script>
 <script>
     const $ = id => document.getElementById(id), fmt = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 8});
     function analyze0(rows, i) {
@@ -604,7 +605,7 @@
     let market = 1, running = false, controller = null, nextUp = 0, nextStock = 0, found = [], completed = 0, failures = 0, total = 0;
     const scopes = ['업비트 원화마켓 · 24시간 거래대금 상위', '기존 국내주식 주요 종목 목록 순서 · 거래대금 순위 아님', '기존 나스닥 주요 종목 목록 순서 · 거래대금 순위 아님'];
     function check() {if (!running) throw Error('중지');} async function wait(ms) {const end = Date.now() + ms; while (Date.now() < end) {check(); await new Promise(r => setTimeout(r, Math.min(250, end - Date.now())))} check()}
-    async function get(url, up = false, kind = 'json') {check(); await wait(Math.max(0, (up ? nextUp : nextStock) - Date.now())); if (up) nextUp = Date.now() + 11000; else nextStock = Date.now() + 1500; const c = new AbortController(); controller = c; const t = setTimeout(() => c.abort(), 15000); try {const r = await fetch(url, {signal: c.signal, cache: 'no-store', credentials: 'omit'}); if (!r.ok) {if (r.status === 429 || r.status === 418) {const delay = Math.max(60000, (Number(r.headers.get('Retry-After')) || 0) * 1000); if (up) nextUp = Date.now() + delay; else nextStock = Date.now() + delay} throw Error('HTTP ' + r.status)} return kind === 'text' ? await r.text() : await r.json()} finally {clearTimeout(t); if (controller === c) controller = null} }
+    async function get(url,up=false,kind='json'){check();const c=new AbortController();controller=c;try{return (await APIManager.request(url,{provider:up?'upbit':url.includes('naver.com')?'naver':'yahoo',kind,signal:c.signal,retries:0})).data;}finally{if(controller===c)controller=null;}}
     async function proxy(url, kind = 'json') {let err; for (const target of ['https://proxy.cors.dev/' + url, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url)]) {check(); try {return await get(target, false, kind)} catch (e) {err = e} } throw err}
     function valid(r) {return ['trade_price', 'opening_price', 'high_price', 'low_price', 'candle_acc_trade_volume'].every(k => Number.isFinite(r[k])) && r.low_price > 0 && r.high_price >= Math.max(r.opening_price, r.trade_price, r.low_price) && r.low_price <= Math.min(r.opening_price, r.trade_price) && r.candle_acc_trade_volume >= 0}
     function verify(rows) {if (!Array.isArray(rows) || rows.length < 60 || !rows.every(valid)) throw Error('봉 데이터 부족 또는 오류'); return rows}

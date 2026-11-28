@@ -237,6 +237,7 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
         마감 전 바뀔 수 있으며 거래량은 경과시간으로 보정하지 않습니다. Yahoo Finance 비공식 조회 및 무료 중계 서버 사용. 정규장 기준이며 마지막 1시간봉은 30분일 수 있습니다. 시세 지연·연결 제한 가능.<p>수신 시각은 브라우저가 데이터를 받은 한국시간(KST)이며 실제 거래 시각이나 실시간 여부를 보장하지 않습니다. 최근 봉 기준은 제공처의 봉 타임스탬프이며 마감 시각이 아닐 수 있습니다.</p></details>
     <a class="back" href="analysis.html">← 분석기 선택으로 돌아가기</a><footer><span>© 가능성을 마주하다</span><span>Yahoo Finance (비공식)</span></footer>
 </main>
+<script src="api-manager.js?v=1.1.0"></script>
 <script>
     const $ = id => document.getElementById(id), frames = [['1시간봉', 'minutes/60'], ['일봉', 'days'], ['주봉', 'weeks']], fmt = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:4});
     function grade(n) {return n >= 85 ? ['적극 매수 검토', 'safe'] : n >= 70 ? ['매수 시도', 'safe'] : n >= 55 ? ['매매 주의', 'warn'] : n >= 45 ? ['관망', 'wait'] : n >= 30 ? ['매매 위험', 'warn'] : n >= 15 ? ['매도 검토', 'risk'] : ['적극 매도 검토', 'risk']}
@@ -267,11 +268,7 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
     let busy = false, priceBusy = false, results = [], due = frames.map(() => 0);
     let quoteTime = 0;
     let quoteSource='', frameSource={}, cooldown={};
-    async function request(url){
-        for(const target of ['https://proxy.cors.dev/'+url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url)]){
-            try{const r=await fetch(target,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});if(r.ok)return await r.json();}catch{}
-        }throw Error('중계 연결 실패');
-    }
+    async function request(url,type){let err;for(const target of ['https://proxy.cors.dev/'+url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url)]){try{return (await APIManager.request(target,{provider:url.includes('naver.com')?'naver':'yahoo',kind:type,timeout:8000,retries:0})).data;}catch(e){err=e;}}throw err||Error('중계 연결 실패');}
     async function yahoo(path,host){
         const ticker=path.startsWith('ticker'), interval=ticker?'1d':path.includes('minutes/60')?'60m':path.includes('weeks')?'1wk':'1d';
         const range=ticker?'5d':interval==='60m'?'3mo':interval==='1wk'?'5y':'2y';

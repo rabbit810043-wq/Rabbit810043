@@ -238,6 +238,7 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
     <p>수신 시각은 브라우저가 데이터를 받은 한국시간이며 실제 거래 시각이나 실시간 여부를 보장하지 않습니다. 최근 봉 기준은 제공처의 봉 타임스탬프(시작 또는 기준 날짜)이며 마감 시각이 아닐 수 있습니다. 조회 목표: 현재가 15초, 1시간봉 30초, 일봉 5분, 주봉 10분. Yahoo 우선, 네이버는 현재가·일봉·주봉 보조. 1시간봉은 Yahoo 주소 이중화만 지원. 비공식 조회 및 공용 중계 서버 사용, 지연·차단 가능.</p></details>
     <a class="back" href="analysis.html">← 분석기 선택으로 돌아가기</a><footer><span>© 2026 새벽에...</span><span>Yahoo.Naver Finance (비공식)</span></footer>
 </main>
+<script src="api-manager.js?v=1.1.0"></script>
 <script>
     const $ = id => document.getElementById(id), frames = [['1시간봉', 'minutes/60'], ['일봉', 'days'], ['주봉', 'weeks']], fmt = new Intl.NumberFormat('ko-KR');
     function grade(n) {return n >= 85 ? ['적극 매수 검토', 'safe'] : n >= 70 ? ['매수 시도', 'safe'] : n >= 55 ? ['매매 주의', 'warn'] : n >= 45 ? ['관망', 'wait'] : n >= 30 ? ['매매 위험', 'warn'] : n >= 15 ? ['매도 검토', 'risk'] : ['적극 매도 검토', 'risk']}
@@ -268,11 +269,7 @@ body{font-size:15px;line-height:1.55} h1{font-weight:800;letter-spacing:-.045em}
     let busy = false, priceBusy = false, results = [], due = frames.map(() => 0);
     let quoteTime = 0;
     let quoteSource='', frameSource={}, cooldown={};
-    async function request(url, type){
-        let r; for(const target of ['https://proxy.cors.dev/'+url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url)]){try{r=await fetch(target,{credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(8000)});if(r.ok)break;}catch{}} if(!r)throw Error('중계 연결 실패');
-        if(!r.ok) throw Error('HTTP '+r.status);
-        if(type!=='text')return r.json(); const bytes=await r.arrayBuffer(); const t=new TextDecoder().decode(bytes); return t.includes('\ufffd')?new TextDecoder('euc-kr').decode(bytes):t;
-    }
+    async function request(url,type){let err;for(const target of ['https://proxy.cors.dev/'+url,'https://api.allorigins.win/raw?url='+encodeURIComponent(url)]){try{return (await APIManager.request(target,{provider:url.includes('naver.com')?'naver':'yahoo',kind:type,timeout:8000,retries:0})).data;}catch(e){err=e;}}throw err||Error('중계 연결 실패');}
     function valid(rows){return rows.filter(o=>Object.values(o).every(Number.isFinite)&&o.trade_price>0&&o.low_price>0&&o.high_price>=Math.max(o.opening_price,o.trade_price,o.low_price)&&o.low_price<=Math.min(o.opening_price,o.trade_price)&&o.candle_acc_trade_volume>=0).sort((a,b)=>a.time-b.time);}
     async function yahoo(path,host){
         const ticker=path.startsWith('ticker'), interval=ticker?'1d':path.includes('minutes/60')?'60m':path.includes('weeks')?'1wk':'1d';

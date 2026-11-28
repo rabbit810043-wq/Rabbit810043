@@ -295,9 +295,10 @@
         </section><small style="display:block;color:#76558e;margin-bottom:8px">과거 청산 기록을 조회합니다. 조회 한도에 따라 일부 기록만 표시될 수 있습니다.</small><small id="source"><a href="https://www.bitget.com/legacy-docs/uta/public/Get-Liquidations" target="_blank" rel="noopener">Bitget 공개 API</a> · 120초 갱신 · 데이터 지연 및 누락 가능 · 투자 참고용</small>
         <footer><a href="index.html">← 처음으로 돌아가기</a></footer>
     </main>
-    <script>
+    <script src="api-manager.js?v=1.1.0"></script>
+<script>
         const $ = id => document.getElementById(id), money = n => new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(n), kst = t => new Date(t).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}), clock = t => new Date(t).toLocaleTimeString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit', minute: '2-digit'}), red = '#c65b5b', green = '#388b67'; let busy = false, last = 0;
-        async function api(url, ctx) {for(let n=0;n<2;n++){if(ctx.signal.aborted)throw Error('취소');const c=new AbortController(), abort=()=>c.abort();ctx.signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,15000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok){const e=Error('HTTP '+r.status);e.retry=r.status>=500||r.status===429;throw e}const j=await r.json();if(j.code!=='00000')throw Error(j.msg||j.code);return j.data}catch(e){if(ctx.signal.aborted||n||!(e.retry||e.name==='AbortError'||e instanceof TypeError))throw e;await new Promise(r=>setTimeout(r,3000))}finally{clearTimeout(timer);ctx.signal.removeEventListener('abort',abort)}}}
+        async function api(url,ctx){const {data:j}=await APIManager.request(url,{provider:'bitget',signal:ctx.signal,retries:1});if(j.code!=='00000')throw Error(j.msg||j.code);return j.data;}
         function status(s, c) {$('status').className = 'status ' + c; $('status').textContent = s; if (c === 'ok') {void $('status').offsetWidth; $('status').classList.add('flash')} }
         const txt = (x, y, s, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10" fill="#655847">${s}</text>`, rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" rx="2"/>`;
         let candles = [], current = 0, savedRows = [], savedStart = 0, savedEnd = 0;
