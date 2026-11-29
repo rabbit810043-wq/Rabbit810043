@@ -310,9 +310,9 @@ main > nav a:active{transform:translateY(2px);box-shadow:0 1px 3px #65584720}
                     <option>XRPUSDT</option>
                     <option>DOGEUSDT</option>
                 </select><select id="hours" aria-label="조회 기간">
-                    <option value="1" selected>최근 1시간</option>
+                    <option value="1">최근 1시간</option>
                     <option value="4">최근 4시간</option>
-                    <option value="24">최근 24시간</option>
+                    <option value="24" selected>최근 24시간</option>
                     <option value="72">최근 3일</option>
                 </select><button id="refresh">새로고침</button></div>
             <div id="status" class="status" role="status">수신 대기</div><small id="priceLabel">비트겟 선물 최근 체결가 (USDT)</small>
@@ -333,8 +333,8 @@ main > nav a:active{transform:translateY(2px);box-shadow:0 1px 3px #65584720}
         <section>
             <div class="maptools">
                 <h2>가격대별 청산맵</h2><select id="range" aria-label="현재가 기준 가격 범위">
-                    <option value="1" selected>±1%</option><option value="2">±2%</option>
-                    <option value="5">±5%</option>
+                    <option value="1">±1%</option><option value="2">±2%</option>
+                    <option value="5" selected>±5%</option>
                     <option value="10">±10%</option>
                 </select>
             </div>
@@ -690,14 +690,14 @@ restoreHeat();heatTick();setInterval(heatTick,60000);function indicesTick(){refr
 (()=>{const host=document.getElementById('embed-liquidation');const root=host.attachShadow({mode:'open'});root.append(document.getElementById('template-liquidation').content.cloneNode(true));function start(){
 
         const $ = id => root.getElementById(id), money = n => new Intl.NumberFormat('en-US', {maximumFractionDigits: 2}).format(n), kst = t => new Date(t).toLocaleString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false}), clock = t => new Date(t).toLocaleTimeString('ko-KR', {timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit', minute: '2-digit'}), red = '#c65b5b', green = '#388b67'; let busy = false, last = 0;
-        async function api(url,ctx){const {data:j}=await APIManager.request(url,{provider:'bitget',signal:ctx.signal,retries:1});if(j.code!=='00000')throw Error(j.msg||j.code);return j.data;}
+        async function api(url, ctx) {for(let n=0;n<2;n++){if(ctx.signal.aborted)throw Error('취소');const c=new AbortController(), abort=()=>c.abort();ctx.signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,15000);try{const r=await fetch(url,{cache:'no-store',signal:c.signal});if(!r.ok){const e=Error('HTTP '+r.status);e.retry=r.status>=500||r.status===429;throw e}const j=await r.json();if(j.code!=='00000')throw Error(j.msg||j.code);return j.data}catch(e){if(ctx.signal.aborted||n||!(e.retry||e.name==='AbortError'||e instanceof TypeError))throw e;await new Promise(r=>setTimeout(r,3000))}finally{clearTimeout(timer);ctx.signal.removeEventListener('abort',abort)}}}
         function status(s, c) {$('status').className = 'status ' + c; $('status').textContent = s; if (c === 'ok') {void $('status').offsetWidth; $('status').classList.add('flash')} }
         const txt = (x, y, s, anchor = 'middle') => `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10" fill="#655847">${s}</text>`, rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${Math.max(0, w)}" height="${Math.max(0, h)}" fill="${c}" rx="2"/>`;
         let candles = [], current = 0, savedRows = [], savedStart = 0, savedEnd = 0;
         function draw() {
             const svg = $('map'), rows = savedRows, start = savedStart, end = savedEnd;
             if (!current || !end) {$('levels').textContent = '수신 대기'; svg.innerHTML = '<text x="210" y="245" fill="#d1dced" text-anchor="middle">시세 수신 대기</text>'; return }
-            const pct = (Number($('range').value) || 1) / 100, lo = current * (1 - pct), hi = current * (1 + pct), N = pct >= 0.5 ? 72 : 36, step = (hi - lo) / N, T = 48, H = 500, B = T + H, L = 12, R = 310, C = 210, Y = p => T + (hi - p) / (hi - lo) * H;
+            const pct = (Number($('range').value) || 5) / 100, lo = current * (1 - pct), hi = current * (1 + pct), N = pct >= 0.5 ? 72 : 36, step = (hi - lo) / N, T = 48, H = 500, B = T + H, L = 12, R = 310, C = 210, Y = p => T + (hi - p) / (hi - lo) * H;
             const bins = Array.from({length: N}, () => [0, 0]); let outside = 0;
             for (const r of rows) {if (r.price < lo || r.price > hi) {outside++; continue} bins[Math.min(N - 1, Math.floor((r.price - lo) / step))][r.side === 'buy' ? 0 : 1] += r.value}
             const peak = Math.max(1e-12, ...bins.map(b=>b[0]+b[1])), palette=['#793cff','#167dff','#00eaff','#49ff20','#fff000','#ff8700','#ff1744'], heat = v => palette[Math.min(6,Math.floor(Math.pow(Math.max(0,v)/peak,.38)*7))];
@@ -727,7 +727,7 @@ restoreHeat();heatTick();setInterval(heatTick,60000);function indicesTick(){refr
         async function refresh(){if(busy)return;busy=true;const g=generation, c=ctx=new AbortController(),sym=$('symbol').value,end=Date.now(),hours=Number($('hours').value),start=end-hours*3600000,base='https://api.bitget.com',valid=()=>g===generation&&ctx===c&&!c.signal.aborted; $('refresh').disabled=true;status('● 데이터 수신 중','pending');const gran=hours===1?'1m':hours===4?'5m':hours===24?'15m':'1H';const paths=['/api/v2/mix/market/ticker?productType=USDT-FUTURES&symbol='+sym,'/api/v2/mix/market/candles?productType=USDT-FUTURES&symbol='+sym+'&granularity='+gran+'&limit=120'];
         try{const q=await api(base+paths[0],c);if(!valid())return;const t=q[0];const v=Number(t?.lastPr);if(!(v>0&&Number.isFinite(v)))throw Error('시세 형식 오류');current=v;$('price').textContent=money(v)+' USDT';$('quote').textContent='시세 수신 '+kst(Date.now())}catch(e){if(valid())$('quote').textContent='시세 갱신 실패 · 이전 값 유지: '+e.message}if(!valid())return;
         try{const d=await api(base+paths[1],c);if(!valid())return;const arr=d;const next=arr.map(r=>r.slice(0,5).map(Number)).filter(r=>r.every(Number.isFinite)&&r[0]>=start&&r[0]<=end).sort((a,b)=>a[0]-b[0]);if(!next.length)throw Error('캔들 없음');candles=next}catch(e){if(valid())$('quote').textContent+=' · 캔들 갱신 실패: '+e.message}if(!valid())return;
-        try{let rows=[],cursor='',partial=false,rawCount=0,parsedCount=0;for(let i=0;i<20;i++){const d=await api(base+'/api/v3/market/liquidations?category=USDT-FUTURES&symbol='+sym+'&limit=100'+(cursor?'&cursor='+encodeURIComponent(cursor):''),c);if(!valid())return;if(!Array.isArray(d.list))throw Error('청산 응답 오류');const page=d.list.filter(x=>!x.symbol||x.symbol===sym).map(x=>row(x.side,x.price,x.amount,x.ts)).filter(Boolean);rawCount+=d.list.length;parsedCount+=page.length;rows.push(...page.filter(r=>r.ts>=start&&r.ts<=Date.now()+60000));if(!d.list.length||(page.length>0&&page.every(r=>r.ts<start))||!d.cursor)break;if(cursor===d.cursor||i===19){partial=true;break}cursor=d.cursor;await new Promise(r=>setTimeout(r,500))}if(!valid())return;if(rawCount&&!parsedCount)throw Error('응답 '+rawCount+'건 중 유효 기록 없음');render(rows,start,end,partial);$('notice').textContent+=' · API 원본 '+rawCount+'건 / 유효 '+parsedCount+'건 / 기간 내 '+rows.length+'건';last=Date.now();status('● '+(partial?'부분 수신 ':'수신 완료 ')+kst(last),partial?'pending':'ok')}catch(e){if(valid()){status('● 청산 조회 실패 · '+e.message,'bad');$('notice').textContent='이전 성공 데이터 유지 · '+(last?kst(last):'성공 기록 없음')}}finally{if(valid()&&ctx===c){busy=false;$('refresh').disabled=false}}}
+        try{let rows=[],cursor='',partial=false,rawCount=0,parsedCount=0;for(let i=0;i<10;i++){const d=await api(base+'/api/v3/market/liquidations?category=USDT-FUTURES&symbol='+sym+'&limit=100'+(cursor?'&cursor='+encodeURIComponent(cursor):''),c);if(!valid())return;if(!Array.isArray(d.list))throw Error('청산 응답 오류');const page=d.list.filter(x=>!x.symbol||x.symbol===sym).map(x=>row(x.side,x.price,x.amount,x.ts)).filter(Boolean);rawCount+=d.list.length;parsedCount+=page.length;rows.push(...page.filter(r=>r.ts>=start&&r.ts<=Date.now()+60000));if(!d.list.length||(page.length>0&&page.every(r=>r.ts<start))||!d.cursor)break;if(cursor===d.cursor||i===9){partial=true;break}cursor=d.cursor;await new Promise(r=>setTimeout(r,500))}if(!valid())return;if(rawCount&&!parsedCount)throw Error('응답 '+rawCount+'건 중 유효 기록 없음');render(rows,start,end,partial);$('notice').textContent+=' · API 원본 '+rawCount+'건 / 유효 '+parsedCount+'건 / 기간 내 '+rows.length+'건';last=Date.now();status('● '+(partial?'부분 수신 ':'수신 완료 ')+kst(last),partial?'pending':'ok')}catch(e){if(valid()){status('● 청산 조회 실패 · '+e.message,'bad');$('notice').textContent='이전 성공 데이터 유지 · '+(last?kst(last):'성공 기록 없음')}}finally{if(valid()&&ctx===c){busy=false;$('refresh').disabled=false}}}
         function change(){stop();last=0;current=0;candles=[];savedRows=[];savedStart=0;savedEnd=0;$('price').textContent=$('long').textContent=$('short').textContent='—';$('quote').textContent='시세 수신 대기';$('ratioText').textContent='—';$('lr').style.width=$('sr').style.width='0%';$('notice').textContent='새 조건 조회 중';draw();refresh()}
         $('symbol').onchange=change;$('hours').onchange=change;$('range').onchange=draw;$('refresh').onclick=refresh;change();setInterval(refresh,120000);window.addEventListener('pagehide',stop);window.addEventListener('pageshow',e=>{if(e.persisted)change()});
     
