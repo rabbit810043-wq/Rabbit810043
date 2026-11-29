@@ -8,6 +8,7 @@
     <style>
 @import url('https://fonts.googleapis.com/css2?family=Jua&display=swap');
 *{box-sizing:border-box} body{margin:0;background:#faf7ee;color:#655847;font:16px 'Jua',system-ui,sans-serif;min-height:100vh} main{width:min(100%,620px);margin:auto;padding:24px clamp(18px,5vw,32px) 28px} .hero{display:block;width:100%;height:clamp(120px,30vw,185px);object-fit:cover;object-position:center 50%;background:linear-gradient(#b7d8e6 45%,#72b7ba 46%,#d9e6dc 85%,#e8d9bd);border-radius:14px} h1{font:clamp(27px,7vw,38px) 'Jua',sans-serif;text-align:center;margin:26px 0 6px} p,footer{text-align:center;color:#82745f;font-size:13px} .subtitle{letter-spacing:2px;margin:0} nav{display:grid;margin:24px 0 16px;border-top:1px solid #e2dbce} nav a{display:flex;align-items:center;gap:15px;padding:18px 4px;border-bottom:1px solid #e2dbce;color:#655847;text-decoration:none;font:23px 'Jua',sans-serif} nav a:hover,nav a:focus-visible{color:#687b5b;background:#f3efe4} nav svg{width:26px;height:26px;flex:none;stroke:#78896b;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round} nav a::after{content:'›';margin-left:auto;color:#78896b;font-size:26px} small{display:block;font:13px 'Jua',sans-serif;color:#82745f;margin-top:5px} .back{display:block;text-align:center;padding:14px;color:#655847;text-decoration:none;font-family:'Jua',sans-serif}  footer{margin-top:20px} :focus-visible{outline:2px solid #78896b;outline-offset:3px}
+.today-counter{display:flex;justify-content:flex-end;align-items:center;gap:7px;margin-top:12px;font-size:12px;color:#82745f}.today-counter strong{font-size:16px;color:#7952b3;font-weight:700}
 </style>
 </head>
 
@@ -17,10 +18,11 @@
         <h1>세상에 선보이기 전에</h1>
         <p class="subtitle">MARKET ANALYSIS</p>
         <section id="tools">
-        <nav><a href="korea.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-7"/></svg><span>국내주식 분석기<small>KOSPI · KOSDAQ</small></span></a><a href="nasdaq.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m5 14V9m5 10V3m5 16V7"/></svg><span>나스닥
-                분석기<small>NASDAQ</small></span></a><a href="crypto.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m-4-9h6a2 2 0 0 1 0 4H9m0 0h6"/></svg><span>암호화폐 분석기<small>UPBIT · KRW</small></span></a></nav></section><a
+        <nav><a href="korea.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V4m0 16h18M6 15l5-5 4 3 6-7"/></svg><span>국내주식<small>KOSPI · KOSDAQ</small></span></a><a href="nasdaq.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m5 14V9m5 10V3m5 16V7"/></svg><span>나스닥
+                <small>NASDAQ</small></span></a><a href="crypto.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v12m-4-9h6a2 2 0 0 1 0 4H9m0 0h6"/></svg><span>암호화폐 - 데이타수신 지연주의<small>UPBIT · KRW</small></span></a></nav></section><a
             class="back" href="index.html">← 뒤로 가기</a>
         <footer>© 2026 추운 겨울날 </footer>
+        <div class="today-counter" aria-label="오늘 방문자 수">TODAY <strong id="today-count" title="방문자 집계 서비스 연결 필요">—</strong></div>
 <!-- Sea photo: Kharl Anthony Paica / Pexels https://www.pexels.com/photo/a-view-of-the-ocean-and-rocks-from-a-beach-16663091/ -->
     </main>
 </body>
