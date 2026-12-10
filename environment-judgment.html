@@ -1,0 +1,73 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>환경 위반별 처분 판단키트</title><style>
+:root{
+  --bg:#f4f5f7; --card:#ffffff; --ink:#1a1d21; --sub:#5b6470; --line:#dfe3e8;
+  --accent:#1f4e79; --accent-soft:#e8eff6; --warn:#b3261e; --warn-soft:#fdecea;
+  --ok:#1e6f50; --ok-soft:#e6f4ee; --amber:#8a6100; --amber-soft:#fdf3e0;
+  --pur:#5b3a8e; --pur-soft:#efe9f7;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#14171a; --card:#1e2226; --ink:#e8eaed; --sub:#a4adb8; --line:#333a41;
+    --accent:#7fb3e0; --accent-soft:#1c2c3a; --warn:#f2837a; --warn-soft:#3a1f1d;
+    --ok:#7fc9a6; --ok-soft:#182f26; --amber:#e0b45f; --amber-soft:#332a16;
+    --pur:#b79ce0; --pur-soft:#241a33; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.62;padding-bottom:70px}
+header{position:sticky;top:0;z-index:20;background:var(--accent);color:#fff;padding:12px 14px}
+header h1{margin:0;font-size:16.5px;font-weight:700;letter-spacing:-.3px}
+header .meta{font-size:12.3px;opacity:.92;margin-top:2px}
+.sites{display:flex;gap:6px;padding:9px 10px;background:var(--card);
+  border-bottom:1px solid var(--line);position:sticky;top:0;z-index:19}
+.sites button{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:9px;
+  padding:9px 3px;font-size:13px;font-weight:700;color:var(--sub);font-family:inherit;line-height:1.3}
+.sites button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sites button small{display:block;font-size:10.3px;font-weight:600;opacity:.85}
+nav{display:flex;background:var(--card);border-bottom:1px solid var(--line);
+  overflow-x:auto;scrollbar-width:none;position:sticky;top:59px;z-index:18}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:none;border:none;padding:11px 13px;font-size:13.7px;
+  font-weight:600;color:var(--sub);font-family:inherit;border-bottom:2.5px solid transparent}
+nav button.on{color:var(--accent);border-bottom-color:var(--accent)}
+main{padding:12px 11px}
+.site{display:none} .site.on{display:block}
+.tab{display:none} .tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:11px}
+.card h2{margin:0 0 9px;font-size:15.5px;font-weight:700;letter-spacing:-.2px}
+.card h3{margin:15px 0 6px;font-size:13.8px;font-weight:700;color:var(--accent)}
+.card h3:first-child{margin-top:0}
+p{margin:0 0 8px}
+.sub{color:var(--sub);font-size:13.2px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.4px;font-weight:700;margin:0 4px 3px 0}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.amber{background:var(--amber-soft);color:var(--amber)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.pill.pur{background:var(--pur-soft);color:var(--pur)}
+table{width:100%;border-collapse:collapse;font-size:12.3px;margin:6px 0 4px}
+th,td{border:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+th{background:var(--accent-soft);font-weight:700;font-size:11.9px;text-align:center}
+td.c{text-align:center}
+td.ord{background:var(--amber-soft);color:var(--amber);font-weight:700;text-align:center}
+td.fee{background:var(--warn-soft);color:var(--warn);font-weight:700;text-align:center}
+td.pen{background:var(--pur-soft);color:var(--pur);font-weight:700;text-align:center}
+td.no{color:var(--sub);text-align:center}
+.legend{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0 4px}
+.legend span{font-size:11.3px;padding:2px 9px;border-radius:999px;font-weight:700}
+.note{background:var(--warn-soft);border-left:3px solid var(--warn);border-radius:0 8px 8px 0;padding:10px 11px;font-size:13.5px;margin:9px 0}
+.note b{color:var(--warn)}
+.good{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:0 8px 8px 0;padding:10px 11px;font-size:13.5px;margin:9px 0}
+.amberbox{background:var(--amber-soft);border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:10px 11px;font-size:13.5px;margin:9px 0}
+ul{margin:5px 0 8px;padding-left:18px} li{margin-bottom:4px;font-size:13.7px}
+ol{margin:5px 0 8px;padding-left:20px} ol li{margin-bottom:6px;font-size:13.7px}
+.q{border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;background:var(--bg)}
+.q b{display:block;font-size:14.2px;margin-bottom:5px}
+.q .a{font-size:13.4px;padding:5px 0 0 10px;border-left:2px solid var(--accent);margin-top:5px}
+.flow{display:flex;flex-direction:column;gap:5px;margin:8px 0}
+.step{border:1px solid var(--line);border-radius:9px;padding:9px 11px;background:var(--bg);font-size:13.3px}
+.step b{display:block;font-size:12.4px;color:var(--accent);margin-bottom:2px}
+.arrow{text-align:center;color:var(--sub);font-size:11px;line-height:1}
+
+header{position:static} .sites{top:0} main{max-width:1100px;margin:auto} button,select{font:inherit;cursor:pointer} .pick{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.pick button,.link{border:1px solid var(--line);background:var(--card);color:var(--accent);border-radius:8px;padding:10px 12px;text-decoration:none;display:inline-block;font-size:14px}.pick button.on{background:var(--accent);color:var(--card)} .scroll{overflow-x:auto} td{min-width:80px} label{display:block;padding:8px 0} .result{border-left:4px solid var(--accent)} .status{font-size:12px;color:var(--amber)} .top{position:fixed;bottom:12px;right:12px} .sites button{min-height:48px} @media(min-width:760px){.sites{justify-content:center}.sites button{flex:0 1 250px}} @media print{button,.sites,#violation-query,.top{display:none!important}body{background:white!important;color:black!important}.card{break-inside:avoid}*{color:black!important}}
+</style><body><header><h1>환경 위반별 처분·과태료 판단키트</h1><div class="meta">꾸미용 V3.5 · · 대기 / 물환경 / 소음·진동 · 2026.12.10 작성 · 검토 지원용</div></header><div class="sites" id="fields"></div><main><div class="card"><a class="link" href="kkumi.html?v=3.5">‹ 꾸미용</a> <button class="link" onclick="window.print()">인쇄 / PDF 저장</button></div><div class="card"><h2>1. 위반 유형 선택</h2><p class="sub">현장 사실에 해당하는 항목을 선택하세요. 입력할 필요가 없습니다.</p><div id="groups" class="pick"></div><div id="items" class="pick"></div></div><div id="result"></div><div class="card"><h2>2. 위반별 근거 레퍼런스</h2><div class="scroll"><table><thead><tr><th>위반 유형</th><th>의무 조문</th><th>처분·제재 검토 조문</th><th>판단 쟁점</th></tr></thead><tbody id="rows"></tbody></table></div></div><div class="card"><h2>3. 처분 전 공통 확인</h2><div class="flow"> <div class="step"><b>01 사실 확인</b>대상 시설·행위·시점 및 증거 확보</div><div class="step"><b>02 적용 법령</b>행위 당시 법령, 현행 법령, 부칙 및 경과조치 비교</div><div class="step"><b>03 제재 구분</b>행정처분·과태료·벌칙 각각의 구성요건과 차수 확인</div><div class="step"><b>04 절차</b>권한, 사전통지·의견제출 또는 청문 대상 및 송달 확인</div></div><div class="pick" id="common"></div></div><div class="card"><h2>자료 및 검증 범위</h2><p>첨부 판단키트와 레퍼런스의 화면 구성 및 쟁점 분류를 참고했습니다. 관내 실적·사업장 이름은 제외했습니다. 국가법령정보센터 법령 본문을 일부 대조했으나 모든 조항·별표·차수별 금액을 전수 검증한 자료는 아닙니다.</p><div class="pick"><a class="link" target="kkumiLawReference" href="https://law.go.kr/lsInfoP.do?lsId=007038">대기 시행규칙 별표36</a><a class="link" target="kkumiLawReference" href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=007575">물환경 시행규칙 별표22</a><a class="link" target="kkumiLawReference" href="https://www.law.go.kr/LSW/lsInfoP.do?lsId=007520">소음 시행규칙 별표21</a></div><p class="status">처분·제재 검토 조문은 조회 후보입니다. 법적 결론 또는 제재 확정값이 아닙니다. 미검증 금액과 처분 기간은 표시하지 않습니다.</p></div></main><button class="link top" onclick="scrollTo(0,0)">위로</button><script>const data={"대기환경보전법": [["배출시설", "설치허가·신고 누락", "23", "38", "허가증·신고증명서, 시설 명세, 설치일, 입지", "설치 가능 지역 여부 및 허가·신고 대상 구분"], ["배출시설", "변경허가·변경신고 누락", "23", "36", "변경 전후 시설·용량·원료, 변경일", "변경허가와 변경신고 구별"], ["배출시설", "방지시설 미설치·임의 철거", "26", "36", "시설 도면, 현장사진, 면제 근거", "면제 대상 여부 및 실제 가동 확인"], ["배출시설", "가동개시 신고 누락", "30", "36", "가동개시 신고서, 생산일지, 전력 사용량", "신고 대상 변경인지 및 실제 가동일 확인"], ["배출시설", "방지시설 미가동·우회배출", "31", "36", "전력 기록, 배관, 밸브, 운전기록", "구체적 금지행위와 예외 여부 확인"], ["배출시설", "운영기록 미작성·거짓 기록", "31", "94", "운영일지, 원본 전산기록", "기록 누락과 거짓 기록 구분"], ["배출시설", "배출허용기준 초과", "16", "33,34,36", "검사성적서, 측정 조건, 종전 처분", "특별대책지역, 가동개시 특례, 차수 및 별표 확인"], ["비산먼지", "발생사업 신고 누락", "43", "43,92", "공사계약서, 착공일, 면적, 신고 이력", "신고 대상 및 사업 시행 사실 확인"], ["비산먼지", "변경신고 누락", "43", "43,94", "기존 신고서, 변경사항·일자", "변경신고 대상 여부와 기한 확인"], ["비산먼지", "억제시설 미설치·조치 미이행", "43", "43,92", "현장사진, 작업 중 영상, 신고서", "미이행과 기준 부적합을 구분"], ["비산먼지", "억제시설·조치 기준 부적합", "43", "43", "시설 실측, 작업 공정, 사진", "공정별 별표14 기준 대조"], ["비산먼지", "이행·개선명령 불이행", "43", "43,92", "명령서, 송달증명, 이행기한, 재점검", "명령 내용과 기한 경과 확인"]], "물환경보전법": [["폐수배출시설", "설치허가·신고 누락", "33", "44", "시설 명세, 설치일, 입지, 허가 이력", "허가·신고 대상 및 입지 확인"], ["폐수배출시설", "변경허가·변경신고 누락", "33", "42", "변경 전후 시설, 폐수량, 원료, 변경일", "변경허가·신고 요건 각각 확인"], ["폐수배출시설", "방지시설 미설치", "35", "42", "시설 도면, 면제 사유, 현장사진", "면제·위탁처리 여부 확인"], ["폐수배출시설", "가동시작 신고 누락", "37", "42", "신고서, 조업일지, 유량 기록", "실제 조업 여부 확인"], ["폐수배출시설", "최초 오염도검사 기준 초과", "37", "39,42", "가동시작일, 시운전 기간, 최초 검사성적서", "시행규칙 제47조 및 별표22 적용관계 확인 전 처분 확정 금지"], ["폐수배출시설", "무단배출·우회배출", "38", "42", "배관도, 밸브, 채수, 방류 경로", "구체적인 금지행위 특정"], ["폐수배출시설", "희석배출", "38", "42", "물 사용량, 공정도, 배관 및 시료", "희석 목적 및 법정 예외 확인"], ["폐수배출시설", "운영일지 미기록·거짓 기록", "38", "82", "운영일지, 전산기록, 유량·전력 자료", "법정 기록 의무와 과태료 개별기준 확인"], ["폐수배출시설", "측정기기 부착·운영 위반", "38의2,38의3", "38의4,42", "기기 종류, 부착 대상, 측정기록", "기기별 의무와 조치명령 요건 구분"], ["폐수배출시설", "배출허용기준 초과", "32", "39,40,42", "검사성적서, 기준, 지역, 위반 이력", "초과율·특별대책지역·별표22 비고 확인"], ["폐수배출시설", "개선명령 불이행·재초과", "39", "40,42", "명령서, 송달, 이행보고, 재검사", "기한과 재검사 결과 구분"]], "소음ㆍ진동관리법": [["공장", "배출시설 설치 신고·허가 누락", "8", "17", "기계 명세, 용량, 설치일, 지역", "배출시설 해당 여부 및 허가 대상 확인"], ["공장", "변경신고 누락", "8", "16", "변경 전후 기계 명세, 신고 이력", "변경신고 대상 여부 확인"], ["공장", "방지시설 미설치", "9", "16", "시설 명세, 면제 근거, 사진", "면제 요건 확인"], ["공장", "배출허용기준 초과", "7", "14,15,16", "측정기록, 지역·시간대, 검사결과", "공장 배출허용기준과 생활소음 기준 구별"], ["생활소음", "생활소음·진동 규제기준 초과", "21", "23,60", "측정기록, 소음원, 지역, 시간대", "특정공사 신고대상 여부에 따라 과태료 기준 구분"], ["특정공사", "사전신고 누락", "22", "60", "장비 명세, 작업기간, 착공일", "별표9 및 신고 대상 지역 확인"], ["특정공사", "변경신고 누락", "22", "60", "신고서, 변경 내용, 변경일", "시행규칙 제21조 중요 변경사항 대조"], ["특정공사", "방음시설 미설치·기준 부적합", "22", "60", "설치 상태, 실측, 착공일", "설치 의무와 예외 확인"], ["특정공사", "저감대책 미수립·미시행", "22", "60", "신고서 저감대책, 작업일지, 현장자료", "작업시간 자체 위반과 저감대책 미이행 구분"], ["생활소음", "조치명령 불이행·재초과", "23", "23,57,58", "명령서, 송달, 기한, 재측정", "명령 종류별 벌칙 구분"], ["공통", "보고·자료 제출 및 출입검사 위반", "47", "60", "요구서, 송달, 거부·방해 사실", "구체적 의무와 행위 유형 확인"]]};const keys=Object.keys(data), $=id=>document.getElementById(id); let field=keys[0], group='', selected=null; const base='https://www.law.go.kr/법령/'; const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function link(name,article='',label=''){let url=base+encodeURIComponent(name)+(article?'/제'+article.replace('의','조의')+(article.includes('의')?'':'조'):'');return `<a class="link" href="${esc(url)}" target="kkumiLawReference">${esc(label|| (article?'제'+article.replace('의','조의')+(article.includes('의')?'':'조'):name))}</a>`}function refs(v){return v.split(',').map(a=>link(field,a)).join(' ')}function buttons(el,arr,active,fn){$(el).replaceChildren();arr.forEach(x=>{let b=document.createElement('button');b.textContent=x;b.className=x===active?'on':'';b.onclick=()=>fn(x);$(el).append(b)})}function draw(){buttons('fields',keys,field,x=>{field=x;group='';selected=null;draw()});let groups=['전체',...new Set(data[field].map(r=>r[0]))];if(!group)group='전체';buttons('groups',groups,group,x=>{group=x;selected=null;draw()});let q=$('violation-query').value.replace(/\s/g,'');let rows=data[field].filter(r=>(group==='전체'||r[0]===group)&&(!q||r.join(' ').replace(/\s/g,'').includes(q)));if(selected&&!rows.includes(selected))selected=null;buttons('items',rows.map(r=>r[1]),selected?.[1],x=>{selected=rows.find(r=>r[1]===x);draw()});$('rows').innerHTML=rows.map(r=>`<tr><td>${esc(r[1])}</td><td>${refs(r[2])}</td><td>${refs(r[3])}</td><td>${esc(r[5])}</td></tr>`).join('');let r=selected;$('result').innerHTML=r?`<div class="card result"><h2>${esc(r[1])}</h2><p class="status">판단 보류 · 원문 및 개별 처분기준 대조 필요</p><h3>위반 의무 조문</h3>${refs(r[2])}<h3>처분·과태료·벌칙 검토 조문</h3>${refs(r[3])}<h3>현장 확보자료</h3>${r[4].split(',').map(x=>`<label><input type="checkbox"> ${esc(x.trim())}</label>`).join('')}<h3>핵심 쟁점</h3><div class="amberbox">${esc(r[5])}</div><h3>행정처분 / 과태료 / 벌칙</h3><p class="sub">차수·행위일·예외를 원문과 대조한 후 판단하세요. 자동 확정하지 않습니다.</p><div class="pick"><a class="link" target="kkumiResearch" href="kkumi.html?v=3.5&amp;scope=cases&amp;q=${encodeURIComponent(r[1])}">관련 질의회신·판례 검색 ↗</a><a class="link" target="kkumiResearch" href="kkumi.html?v=3.5&amp;q=${encodeURIComponent(r[1])}">통합 문구 검색 ↗</a></div><table><tr><th>행정처분</th><th>과태료</th><th>벌칙</th></tr><tr><td class="ord">별표 대조</td><td class="fee">개별기준 확인</td><td class="pen">구성요건 확인</td></tr></table><div class="pick">${link(field)}${link(field+' 시행령')}${link(field+' 시행규칙')}</div></div>`:'<div class="card sub">위반 유형을 선택하면 근거 조문과 현장 확인자료가 표시됩니다.</div>'; }$('common').innerHTML=['행정절차법','행정기본법','질서위반행위규제법'].map(n=>link(n)).join('');$('violation-query').addEventListener('input',draw);draw();</script></body></html>
